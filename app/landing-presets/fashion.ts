@@ -328,4 +328,3 @@ export const fashionPreset = {
     </html>
   `,
 };
-
