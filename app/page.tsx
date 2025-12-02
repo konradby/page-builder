@@ -1,3 +1,21 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import { useCallback, useMemo, useRef, useState } from "react";
+import type { Editor, EmailEditorProps } from "react-email-editor";
+import { SideChat } from "./components/SideChat";
+import {
+  DEFAULT_LANDING_PRESET,
+  LANDING_PRESET_ORDER,
+  landingPresets,
+  type LandingPresetId,
+} from "./landing-presets";
+
+const EmailEditor = dynamic<EmailEditorProps>(
+  () => import("react-email-editor").then((mod) => mod.default),
+  { ssr: false }
+);
+
 const chatHistory = [
   {
     id: 1,
@@ -32,83 +50,68 @@ const builderBlocks = [
   { id: "cta", label: "Sekcja call-to-action" },
 ];
 
+type EditorWithHtml = Editor & {
+  loadHtml?: (html: string) => void;
+};
+
 export default function Home() {
+  const editorRef = useRef<Editor | null>(null);
+  const [activeVariant, setActiveVariant] = useState<LandingPresetId>(
+    DEFAULT_LANDING_PRESET
+  );
+
+  const injectHtml = useCallback(
+    (variant: LandingPresetId, editorInstance?: Editor) => {
+      const targetEditor = editorInstance ?? editorRef.current;
+      if (!targetEditor) return;
+
+      const html = landingPresets[variant].html.trim();
+      (targetEditor as EditorWithHtml).loadHtml?.(html);
+    },
+    []
+  );
+
+  const handleEditorReady = useCallback(
+    (editor: Editor) => {
+      editorRef.current = editor;
+      injectHtml(activeVariant, editor);
+    },
+    [injectHtml, activeVariant]
+  );
+
+  const handleReset = useCallback(() => {
+    setActiveVariant(DEFAULT_LANDING_PRESET);
+    injectHtml(DEFAULT_LANDING_PRESET);
+  }, [injectHtml]);
+
+  const handleSuggestionApply = useCallback(
+    (variant: LandingPresetId) => {
+      setActiveVariant(variant);
+      injectHtml(variant);
+    },
+    [injectHtml]
+  );
+
+  const suggestions = useMemo(
+    () =>
+      LANDING_PRESET_ORDER.map((variant) => ({
+        id: variant,
+        label: landingPresets[variant].label,
+        active: activeVariant === variant,
+      })),
+    [activeVariant]
+  );
+
   return (
     <div className="flex h-dvh w-dvw flex-col bg-slate-950 text-slate-50">
       <main className="flex flex-1 flex-col lg:flex-row">
-        {/* Panel chatu */}
-        <section className="flex h-1/2 flex-col border-b border-white/10 bg-slate-900/70 px-6 py-6 shadow-2xl shadow-black/20 lg:h-auto lg:w-[420px] lg:border-b-0 lg:border-r">
-          <header className="mb-6 flex flex-col gap-2">
-            <p className="text-sm uppercase tracking-[0.3em] text-emerald-300/80">
-              shopable Chat
-            </p>
-            <h1 className="text-2xl font-semibold">Krótki briefing projektu</h1>
-            <p className="text-sm text-slate-400">
-              Pisz swobodnie — podpowiem kolejne kroki i zaktualizuję canvas po
-              prawej stronie.
-            </p>
-          </header>
+        <SideChat
+          chatHistory={chatHistory}
+          suggestions={suggestions}
+          onSuggestionSelect={handleSuggestionApply}
+        />
 
-          <div className="flex flex-1 flex-col gap-4 overflow-hidden">
-            <div className="space-y-4 overflow-y-auto rounded-2xl bg-slate-900/60 p-4 backdrop-blur">
-              {chatHistory.map((message) => (
-                <article
-                  key={message.id}
-                  className={`rounded-2xl p-4 text-sm leading-relaxed ${
-                    message.assistant
-                      ? "bg-emerald-500/10 text-emerald-100"
-                      : "bg-white/10 text-white"
-                  }`}
-                >
-                  <div className="mb-2 flex items-center justify-between text-[11px] uppercase tracking-widest text-slate-300">
-                    <span>{message.author}</span>
-                    <time className="text-slate-400">{message.timestamp}</time>
-                  </div>
-                  <p>{message.content}</p>
-                </article>
-              ))}
-            </div>
-
-            <div className="space-y-3">
-              <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
-                <p className="text-xs uppercase tracking-[0.25em] text-slate-400">
-                  Podpowiedzi
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {[
-                    "Dodaj sekcję pricing",
-                    "Zmień kolory hero",
-                    "Wstaw formularz lead",
-                  ].map((suggestion) => (
-                    <button
-                      key={suggestion}
-                      className="rounded-full border border-white/20 px-4 py-2 text-xs text-white transition hover:border-emerald-400/60 hover:text-emerald-200"
-                      type="button"
-                    >
-                      {suggestion}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <form className="flex items-center gap-3">
-                <input
-                  className="h-12 flex-1 rounded-2xl border border-transparent bg-white/10 px-4 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-emerald-400/70"
-                  placeholder="Opowiedz o kolejnej sekcji…"
-                />
-                <button
-                  type="button"
-                  className="h-12 rounded-2xl bg-emerald-400/90 px-4 text-sm font-medium text-slate-900 transition hover:bg-emerald-300"
-                >
-                  Wyślij
-                </button>
-              </form>
-            </div>
-          </div>
-        </section>
-
-        {/* Canvas buildera */}
-        <section className="flex flex-1 flex-col gap-6 bg-slate-950/95 px-8 py-10">
+        <section className="flex flex-1 min-h-0 flex-col gap-6 bg-slate-950/95 px-8 py-10">
           <header className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <p className="text-xs uppercase tracking-[0.4em] text-slate-500">
@@ -119,7 +122,11 @@ export default function Home() {
               </h2>
             </div>
             <div className="flex items-center gap-3">
-              <button className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white/80 transition hover:border-white/40">
+              <button
+                className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white/80 transition hover:border-white/40"
+                onClick={handleReset}
+                type="button"
+              >
                 Resetuj
               </button>
               <button className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-slate-900 transition hover:bg-emerald-200">
@@ -128,7 +135,7 @@ export default function Home() {
             </div>
           </header>
 
-          <div className="grid gap-6 lg:grid-cols-[280px,1fr]">
+          <div className="flex flex-1 min-h-0 flex-col gap-6 lg:flex-row">
             <aside className="flex flex-col gap-4 rounded-3xl border border-white/5 bg-slate-900/40 p-5">
               <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
                 Bloki
@@ -145,47 +152,12 @@ export default function Home() {
               </div>
             </aside>
 
-            <div className="flex flex-col gap-6 rounded-3xl border border-dashed border-white/15 bg-slate-900/30 p-8">
-              <div className="rounded-2xl bg-linear-to-br from-emerald-400/20 via-emerald-500/10 to-transparent p-6 text-white">
-                <p className="text-xs uppercase tracking-[0.3em] text-emerald-200">
-                  Hero section
-                </p>
-                <h3 className="mt-3 text-4xl font-semibold leading-tight">
-                  Tytuł, który od razu tłumaczy korzyść produktu
-                </h3>
-                <p className="mt-3 text-base text-slate-200">
-                  Krótkie zdanie rozwijające obietnicę i kierujące wzrok na CTA
-                  poniżej.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3 text-sm">
-                  <button className="rounded-full bg-white px-5 py-2 font-semibold text-slate-900">
-                    Zacznij budowę
-                  </button>
-                  <button className="rounded-full border border-white/40 px-5 py-2 text-white/80">
-                    Zobacz demo
-                  </button>
-                </div>
-              </div>
-
-              <div className="grid gap-4 md:grid-cols-3">
-                {["Automatyzacja", "Analiza danych", "Integracje"].map(
-                  (feature) => (
-                    <div
-                      key={feature}
-                      className="rounded-2xl border border-white/10 bg-white/5 p-4"
-                    >
-                      <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                        Funkcja
-                      </p>
-                      <h4 className="mt-2 text-lg font-semibold">{feature}</h4>
-                      <p className="mt-2 text-sm text-slate-300">
-                        Krótkie objaśnienie, dlaczego ta funkcja zwiększa
-                        konwersję w Twoim lejku.
-                      </p>
-                    </div>
-                  )
-                )}
-              </div>
+            <div className="flex flex-1 min-h-0 overflow-hidden rounded-3xl border border-dashed border-white/15 bg-slate-900/30">
+              <EmailEditor
+                minHeight="100%"
+                style={{ borderRadius: "24px", overflow: "hidden" }}
+                onReady={handleEditorReady}
+              />
             </div>
           </div>
         </section>
