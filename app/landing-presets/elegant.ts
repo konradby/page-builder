@@ -1,0 +1,415 @@
+export const elegantPreset = {
+  label: "Szablon elegancki",
+  html: `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="utf-8" />
+        <title>Elegant Design</title>
+        <style>
+          body {
+            margin: 0;
+            background: #fafafa;
+            color: #2c2c2c;
+            font-family: 'Cormorant Garamond', 'Georgia', serif;
+            line-height: 1.7;
+          }
+          .hero {
+            padding: 140px 32px;
+            text-align: center;
+            background: #f5f5f5;
+            position: relative;
+          }
+          .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+          }
+          .hero-subtitle {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #8a8a8a;
+            margin-bottom: 32px;
+            font-weight: 300;
+          }
+          .hero h1 {
+            font-size: 64px;
+            margin: 0 0 32px;
+            font-weight: 300;
+            color: #2c2c2c;
+            letter-spacing: 2px;
+            line-height: 1.2;
+          }
+          .hero p {
+            font-size: 20px;
+            margin: 0 0 48px;
+            color: #6a6a6a;
+            font-weight: 300;
+            line-height: 1.8;
+          }
+          .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+          }
+          .hero-cta a {
+            padding: 16px 40px;
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            border: 1px solid #2c2c2c;
+          }
+          .hero-cta a.primary {
+            background: #2c2c2c;
+            color: #fafafa;
+            border-color: #2c2c2c;
+          }
+          .hero-cta a.primary:hover {
+            background: #1a1a1a;
+          }
+          .hero-cta a.secondary {
+            background: transparent;
+            color: #2c2c2c;
+            border-color: #8a8a8a;
+          }
+          .hero-cta a.secondary:hover {
+            background: #f5f5f5;
+            border-color: #2c2c2c;
+          }
+          .content-section {
+            padding: 100px 32px;
+            background: #ffffff;
+          }
+          .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+          }
+          .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+          }
+          .section-header h2 {
+            font-size: 48px;
+            margin: 0 0 20px;
+            color: #2c2c2c;
+            font-weight: 300;
+            letter-spacing: 2px;
+          }
+          .section-header p {
+            font-size: 18px;
+            color: #8a8a8a;
+            margin: 0;
+            font-weight: 300;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+          }
+          .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 60px;
+            margin-top: 60px;
+          }
+          .feature-item {
+            text-align: center;
+          }
+          .feature-number {
+            font-size: 48px;
+            color: #d4d4d4;
+            margin-bottom: 24px;
+            font-weight: 300;
+            letter-spacing: 1px;
+          }
+          .feature-item h3 {
+            font-size: 24px;
+            margin: 0 0 16px;
+            color: #2c2c2c;
+            font-weight: 400;
+            letter-spacing: 1px;
+          }
+          .feature-item p {
+            font-size: 16px;
+            color: #6a6a6a;
+            line-height: 1.8;
+            margin: 0;
+            font-weight: 300;
+          }
+          .gallery {
+            padding: 100px 32px;
+            background: #f5f5f5;
+          }
+          .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+          }
+          .gallery-item {
+            background: #ffffff;
+            padding: 60px 40px;
+            text-align: center;
+            border: 1px solid #e5e5e5;
+            transition: all 0.3s;
+          }
+          .gallery-item:hover {
+            border-color: #d4d4d4;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+          }
+          .gallery-icon {
+            font-size: 64px;
+            color: #b8b8b8;
+            margin-bottom: 32px;
+            opacity: 0.6;
+          }
+          .gallery-item h3 {
+            font-size: 22px;
+            margin: 0 0 16px;
+            color: #2c2c2c;
+            font-weight: 400;
+            letter-spacing: 1px;
+          }
+          .gallery-item p {
+            font-size: 15px;
+            color: #8a8a8a;
+            line-height: 1.8;
+            margin: 0;
+            font-weight: 300;
+          }
+          .testimonials {
+            padding: 100px 32px;
+            background: #ffffff;
+          }
+          .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+          }
+          .testimonial-item {
+            text-align: center;
+          }
+          .testimonial-quote {
+            font-size: 24px;
+            line-height: 1.8;
+            color: #2c2c2c;
+            margin: 0 0 40px;
+            font-style: italic;
+            font-weight: 300;
+            position: relative;
+          }
+          .testimonial-quote::before {
+            content: '"';
+            font-size: 80px;
+            color: #e5e5e5;
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            font-family: Georgia, serif;
+            line-height: 1;
+          }
+          .testimonial-author {
+            font-size: 16px;
+            color: #8a8a8a;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 300;
+          }
+          .cta-section {
+            padding: 120px 32px;
+            text-align: center;
+            background: #2c2c2c;
+            color: #fafafa;
+          }
+          .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+          }
+          .cta-section h2 {
+            font-size: 56px;
+            margin: 0 0 32px;
+            color: #fafafa;
+            font-weight: 300;
+            letter-spacing: 2px;
+          }
+          .cta-section p {
+            font-size: 18px;
+            color: #d4d4d4;
+            margin: 0 0 48px;
+            line-height: 1.8;
+            font-weight: 300;
+          }
+          .cta-section a {
+            display: inline-block;
+            padding: 18px 50px;
+            background: transparent;
+            color: #fafafa;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: 1px solid #fafafa;
+            transition: all 0.3s;
+          }
+          .cta-section a:hover {
+            background: #fafafa;
+            color: #2c2c2c;
+          }
+          .divider {
+            height: 1px;
+            background: #e5e5e5;
+            max-width: 1200px;
+            margin: 80px auto;
+          }
+          @media (max-width: 768px) {
+            .hero h1 {
+              font-size: 42px;
+            }
+            .section-header h2 {
+              font-size: 36px;
+            }
+            .cta-section h2 {
+              font-size: 40px;
+            }
+            .testimonial-quote {
+              font-size: 20px;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <section class="hero">
+          <div class="hero-content">
+            <div class="hero-subtitle">Minimalistyczna Elegancja</div>
+            <h1>Stwórz Niezapomniane Doświadczenie</h1>
+            <p>
+              Wierzymy w siłę prostoty i precyzji. Każdy detal jest przemyślany, 
+              każdy element ma swoje miejsce. Odkryj piękno w minimalizmie.
+            </p>
+            <div class="hero-cta">
+              <a href="#" class="primary">Rozpocznij</a>
+              <a href="#" class="secondary">Dowiedz się więcej</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="content-container">
+            <div class="section-header">
+              <h2>Nasze Zasady</h2>
+              <p>Filozofia, która przyświeca każdemu naszemu projektowi</p>
+            </div>
+            <div class="features-grid">
+              <div class="feature-item">
+                <div class="feature-number">01</div>
+                <h3>Prostota</h3>
+                <p>
+                  Wierzymy, że mniej znaczy więcej. Każdy element jest celowy 
+                  i przemyślany, tworząc harmonijną całość bez zbędnych ozdób.
+                </p>
+              </div>
+              <div class="feature-item">
+                <div class="feature-number">02</div>
+                <h3>Precyzja</h3>
+                <p>
+                  Dbałość o szczegóły to podstawa. Każdy aspekt projektu jest 
+                  dopracowany do perfekcji, zapewniając spójność i profesjonalizm.
+                </p>
+              </div>
+              <div class="feature-item">
+                <div class="feature-number">03</div>
+                <h3>Funkcjonalność</h3>
+                <p>
+                  Piękno idzie w parze z użytecznością. Projektujemy rozwiązania, 
+                  które są nie tylko estetyczne, ale przede wszystkim praktyczne.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="gallery">
+          <div class="content-container">
+            <div class="section-header">
+              <h2>Nasze Projekty</h2>
+              <p>Przykłady naszych realizacji</p>
+            </div>
+            <div class="gallery-grid">
+              <div class="gallery-item">
+                <div class="gallery-icon">◼</div>
+                <h3>Branding</h3>
+                <p>
+                  Kompleksowe projekty identyfikacji wizualnej, które budują 
+                  silną i spójną markę.
+                </p>
+              </div>
+              <div class="gallery-item">
+                <div class="gallery-icon">◼</div>
+                <h3>Design</h3>
+                <p>
+                  Eleganckie rozwiązania projektowe, które łączą estetykę 
+                  z funkcjonalnością.
+                </p>
+              </div>
+              <div class="gallery-item">
+                <div class="gallery-icon">◼</div>
+                <h3>Strategia</h3>
+                <p>
+                  Przemyślane podejście do każdego projektu, oparte na 
+                  głębokim zrozumieniu potrzeb.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="testimonials">
+          <div class="content-container">
+            <div class="section-header">
+              <h2>Opinie</h2>
+              <p>Co mówią nasi klienci</p>
+            </div>
+            <div class="testimonials-grid">
+              <div class="testimonial-item">
+                <p class="testimonial-quote">
+                  Współpraca przebiegła w sposób profesjonalny i bezproblemowy. 
+                  Rezultat przerósł nasze oczekiwania.
+                </p>
+                <div class="testimonial-author">Jan Kowalski, CEO</div>
+              </div>
+              <div class="testimonial-item">
+                <p class="testimonial-quote">
+                  Elegancja i prostota w każdym detalu. Projekt idealnie odzwierciedla 
+                  wartości naszej marki.
+                </p>
+                <div class="testimonial-author">Anna Nowak, Dyrektor Marketingu</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="cta-section">
+          <div class="cta-content">
+            <h2>Rozpocznijmy Współpracę</h2>
+            <p>
+              Jesteśmy gotowi, aby pomóc Ci stworzyć coś wyjątkowego. 
+              Skontaktuj się z nami i porozmawiajmy o Twoim projekcie.
+            </p>
+            <a href="#">Skontaktuj się</a>
+          </div>
+        </section>
+      </body>
+    </html>
+  `,
+};
