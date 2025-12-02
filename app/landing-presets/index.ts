@@ -1,3 +1,4 @@
+import { fashionPreset } from "./fashion";
 import { leadCapturePreset } from "./lead-capture";
 import { pricingPreset } from "./pricing";
 import { vibrantHeroPreset } from "./vibrant-hero";
@@ -6,6 +7,7 @@ export const landingPresets = {
   pricing: pricingPreset,
   vibrantHero: vibrantHeroPreset,
   leadCapture: leadCapturePreset,
+  fashion: fashionPreset,
 } as const;
 
 export type LandingPresetId = keyof typeof landingPresets;
@@ -15,4 +17,5 @@ export const LANDING_PRESET_ORDER: LandingPresetId[] = [
   "pricing",
   "vibrantHero",
   "leadCapture",
+  "fashion",
 ];

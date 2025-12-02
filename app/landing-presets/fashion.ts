@@ -1,0 +1,331 @@
+export const fashionPreset = {
+  label: "Szablon fashion",
+  html: `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="utf-8" />
+        <title>Fashion Collection</title>
+        <style>
+          body {
+            margin: 0;
+            background: #0a0a0a;
+            color: #f5f5f5;
+            font-family: 'Playfair Display', 'Georgia', serif;
+          }
+          .hero {
+            padding: 120px 32px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+          }
+          .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255, 182, 193, 0.1) 0%, transparent 50%);
+          }
+          .hero-content {
+            position: relative;
+            z-index: 1;
+          }
+          .hero h1 {
+            font-size: 72px;
+            margin: 0 0 24px;
+            letter-spacing: 4px;
+            font-weight: 300;
+            text-transform: uppercase;
+          }
+          .hero p {
+            font-size: 20px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: #d4d4d4;
+            font-style: italic;
+            letter-spacing: 1px;
+          }
+          .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+          }
+          .hero-cta a {
+            padding: 16px 40px;
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: all 0.3s;
+          }
+          .hero-cta a.primary {
+            background: #f5f5f5;
+            color: #0a0a0a;
+            border: 2px solid #f5f5f5;
+          }
+          .hero-cta a.primary:hover {
+            background: transparent;
+            color: #f5f5f5;
+          }
+          .hero-cta a.secondary {
+            border: 2px solid #f5f5f5;
+            color: #f5f5f5;
+            background: transparent;
+          }
+          .hero-cta a.secondary:hover {
+            background: #f5f5f5;
+            color: #0a0a0a;
+          }
+          .collection {
+            padding: 80px 32px;
+            background: #0a0a0a;
+          }
+          .collection-header {
+            text-align: center;
+            margin-bottom: 60px;
+          }
+          .collection-header h2 {
+            font-size: 48px;
+            margin: 0 0 16px;
+            letter-spacing: 3px;
+            font-weight: 300;
+            text-transform: uppercase;
+          }
+          .collection-header p {
+            font-size: 18px;
+            color: #a3a3a3;
+            font-style: italic;
+            letter-spacing: 1px;
+          }
+          .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 1400px;
+            margin: 0 auto;
+          }
+          .collection-item {
+            position: relative;
+            overflow: hidden;
+            background: #1a1a1a;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            transition: transform 0.3s;
+          }
+          .collection-item:hover {
+            transform: translateY(-8px);
+          }
+          .collection-item-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #404040;
+          }
+          .collection-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 0%, transparent 100%);
+            padding: 24px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+          }
+          .collection-item:hover .collection-item-overlay {
+            transform: translateY(0);
+          }
+          .collection-item h3 {
+            font-size: 20px;
+            margin: 0 0 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+          }
+          .collection-item p {
+            font-size: 16px;
+            color: #a3a3a3;
+            margin: 0;
+          }
+          .features {
+            padding: 80px 32px;
+            background: #1a1a1a;
+          }
+          .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+          }
+          .feature-item {
+            text-align: center;
+          }
+          .feature-icon {
+            font-size: 48px;
+            margin-bottom: 24px;
+            color: #f5f5f5;
+          }
+          .feature-item h3 {
+            font-size: 20px;
+            margin: 0 0 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 400;
+          }
+          .feature-item p {
+            font-size: 16px;
+            color: #a3a3a3;
+            line-height: 1.6;
+            margin: 0;
+          }
+          .cta-section {
+            padding: 100px 32px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+          }
+          .cta-section h2 {
+            font-size: 56px;
+            margin: 0 0 24px;
+            letter-spacing: 3px;
+            font-weight: 300;
+            text-transform: uppercase;
+          }
+          .cta-section p {
+            font-size: 20px;
+            color: #a3a3a3;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-style: italic;
+          }
+          .cta-section a {
+            display: inline-block;
+            padding: 18px 48px;
+            background: #f5f5f5;
+            color: #0a0a0a;
+            text-decoration: none;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 14px;
+            border: 2px solid #f5f5f5;
+            transition: all 0.3s;
+          }
+          .cta-section a:hover {
+            background: transparent;
+            color: #f5f5f5;
+          }
+          @media (max-width: 768px) {
+            .hero h1 {
+              font-size: 48px;
+            }
+            .collection-header h2 {
+              font-size: 36px;
+            }
+            .cta-section h2 {
+              font-size: 40px;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <section class="hero">
+          <div class="hero-content">
+            <p style="letter-spacing: 0.4em; text-transform: uppercase; font-size: 12px; color: #a3a3a3; margin-bottom: 16px;">
+              Nowa Kolekcja
+            </p>
+            <h1>Elegancja w każdym detalu</h1>
+            <p>
+              Odkryj naszą najnowszą kolekcję, gdzie klasyka spotyka się z nowoczesnością. 
+              Stwórz swój unikalny styl z naszymi ekskluzywnymi projektami.
+            </p>
+            <div class="hero-cta">
+              <a href="#" class="primary">Przeglądaj kolekcję</a>
+              <a href="#" class="secondary">O nas</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="collection">
+          <div class="collection-header">
+            <h2>Nasze Kolekcje</h2>
+            <p>Wybierz styl, który najlepiej Cię definiuje</p>
+          </div>
+          <div class="collection-grid">
+            <article class="collection-item">
+              <div class="collection-item-image">👗</div>
+              <div class="collection-item-overlay">
+                <h3>Kolekcja Wiosenna</h3>
+                <p>Świeże kolory i lekkie materiały</p>
+              </div>
+            </article>
+            <article class="collection-item">
+              <div class="collection-item-image">👔</div>
+              <div class="collection-item-overlay">
+                <h3>Elegancja Biznesowa</h3>
+                <p>Klasyczne fasony dla profesjonalistów</p>
+              </div>
+            </article>
+            <article class="collection-item">
+              <div class="collection-item-image">👠</div>
+              <div class="collection-item-overlay">
+                <h3>Akcesoria Premium</h3>
+                <p>Dopełnij swój look wyjątkowymi dodatkami</p>
+              </div>
+            </article>
+            <article class="collection-item">
+              <div class="collection-item-image">🧥</div>
+              <div class="collection-item-overlay">
+                <h3>Kolekcja Zimowa</h3>
+                <p>Ciepło i styl w jednym</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="features">
+          <div class="features-grid">
+            <div class="feature-item">
+              <div class="feature-icon">✨</div>
+              <h3>Premium Quality</h3>
+              <p>Wszystkie nasze produkty są wykonane z najwyższej jakości materiałów, gwarantując trwałość i komfort.</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🌍</div>
+              <h3>Zrównoważona Moda</h3>
+              <p>Dbamy o środowisko, oferując ekologiczne rozwiązania w każdej kolekcji.</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">🚚</div>
+              <h3>Darmowa Dostawa</h3>
+              <p>Bezpłatna dostawa przy zamówieniach powyżej 500 zł. Szybka realizacja w 24-48h.</p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">↩️</div>
+              <h3>Łatwe Zwroty</h3>
+              <p>Masz 30 dni na zwrot produktu. Proces zwrotu jest prosty i bezproblemowy.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="cta-section">
+          <h2>Dołącz do nas</h2>
+          <p>
+            Zapisz się do naszego newslettera i otrzymaj 15% zniżki na pierwsze zamówienie. 
+            Bądź na bieżąco z najnowszymi trendami i ekskluzywnymi ofertami.
+          </p>
+          <a href="#">Zapisz się teraz</a>
+        </section>
+      </body>
+    </html>
+  `,
+};
+

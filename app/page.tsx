@@ -1,8 +1,10 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useCallback, useMemo, useRef, useState } from "react";
-import type { Editor, EmailEditorProps } from "react-email-editor";
+import { Editor } from "@grapesjs/react";
+import grapesjs from "grapesjs";
+import type { Editor as GrapesEditor } from "grapesjs";
+import "grapesjs/dist/css/grapes.min.css";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SideChat } from "./components/SideChat";
 import {
   DEFAULT_LANDING_PRESET,
@@ -10,11 +12,6 @@ import {
   landingPresets,
   type LandingPresetId,
 } from "./landing-presets";
-
-const EmailEditor = dynamic<EmailEditorProps>(
-  () => import("react-email-editor").then((mod) => mod.default),
-  { ssr: false }
-);
 
 const chatHistory = [
   {
@@ -43,54 +40,57 @@ const chatHistory = [
   },
 ];
 
-const builderBlocks = [
-  { id: "hero", label: "Hero primary CTA" },
-  { id: "features", label: "3 kolumny funkcji" },
-  { id: "testimonials", label: "Opinie klientów" },
-  { id: "cta", label: "Sekcja call-to-action" },
-];
+// Funkcja pomocnicza do wyciągnięcia body content i CSS z pełnego HTML
+function extractBodyAndStyles(fullHtml: string): { body: string; css: string } {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(fullHtml, "text/html");
 
-type EditorWithHtml = Editor & {
-  loadHtml?: (html: string) => void;
-};
+  const bodyContent = doc.body.innerHTML;
+  const styleTags = Array.from(doc.querySelectorAll("style"));
+  const css = styleTags.map((tag) => tag.textContent || "").join("\n");
+
+  // Dodaj style tag do body content jeśli są style
+  const bodyWithStyles = css
+    ? `<style>${css}</style>${bodyContent}`
+    : bodyContent;
+
+  return { body: bodyWithStyles, css };
+}
 
 export default function Home() {
-  const editorRef = useRef<Editor | null>(null);
+  const editorRef = useRef<GrapesEditor | null>(null);
   const [activeVariant, setActiveVariant] = useState<LandingPresetId>(
     DEFAULT_LANDING_PRESET
   );
 
-  const injectHtml = useCallback(
-    (variant: LandingPresetId, editorInstance?: Editor) => {
-      const targetEditor = editorInstance ?? editorRef.current;
-      if (!targetEditor) return;
+  const loadPresetToEditor = useCallback(
+    (variant: LandingPresetId, editor: GrapesEditor) => {
+      const fullHtml = landingPresets[variant].html.trim();
+      const { body } = extractBodyAndStyles(fullHtml);
 
-      const html = landingPresets[variant].html.trim();
-      (targetEditor as EditorWithHtml).loadHtml?.(html);
+      editor.setComponents(body);
     },
     []
   );
 
   const handleEditorReady = useCallback(
-    (editor: Editor) => {
+    (editor: GrapesEditor) => {
       editorRef.current = editor;
-      injectHtml(activeVariant, editor);
+      loadPresetToEditor(activeVariant, editor);
     },
-    [injectHtml, activeVariant]
+    [loadPresetToEditor, activeVariant]
   );
 
-  const handleReset = useCallback(() => {
-    setActiveVariant(DEFAULT_LANDING_PRESET);
-    injectHtml(DEFAULT_LANDING_PRESET);
-  }, [injectHtml]);
+  // Aktualizuj edytor gdy zmienia się wariant
+  useEffect(() => {
+    if (editorRef.current) {
+      loadPresetToEditor(activeVariant, editorRef.current);
+    }
+  }, [activeVariant, loadPresetToEditor]);
 
-  const handleSuggestionApply = useCallback(
-    (variant: LandingPresetId) => {
-      setActiveVariant(variant);
-      injectHtml(variant);
-    },
-    [injectHtml]
-  );
+  const handleSuggestionApply = useCallback((variant: LandingPresetId) => {
+    setActiveVariant(variant);
+  }, []);
 
   const suggestions = useMemo(
     () =>
@@ -111,55 +111,39 @@ export default function Home() {
           onSuggestionSelect={handleSuggestionApply}
         />
 
-        <section className="flex flex-1 min-h-0 flex-col gap-6 bg-slate-950/95 px-8 py-10">
-          <header className="flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-xs uppercase tracking-[0.4em] text-slate-500">
-                Shopable Builder
-              </p>
-              <h2 className="text-3xl font-semibold">
-                Billboard projektu landing page
-              </h2>
-            </div>
-            <div className="flex items-center gap-3">
-              <button
-                className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white/80 transition hover:border-white/40"
-                onClick={handleReset}
-                type="button"
-              >
-                Resetuj
-              </button>
-              <button className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-slate-900 transition hover:bg-emerald-200">
-                Podgląd
-              </button>
-            </div>
-          </header>
-
-          <div className="flex flex-1 min-h-0 flex-col gap-6 lg:flex-row">
-            <aside className="flex flex-col gap-4 rounded-3xl border border-white/5 bg-slate-900/40 p-5">
-              <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                Bloki
-              </p>
-              <div className="flex flex-col gap-3">
-                {builderBlocks.map((block) => (
-                  <button
-                    key={block.id}
-                    className="rounded-2xl border border-white/10 bg-slate-900/60 px-4 py-3 text-left text-sm font-medium text-white/90 transition hover:border-emerald-400/60 hover:text-emerald-200"
-                  >
-                    {block.label}
-                  </button>
-                ))}
-              </div>
-            </aside>
-
-            <div className="flex flex-1 min-h-0 overflow-hidden rounded-3xl border border-dashed border-white/15 bg-slate-900/30">
-              <EmailEditor
-                minHeight="100%"
-                style={{ borderRadius: "24px", overflow: "hidden" }}
-                onReady={handleEditorReady}
-              />
-            </div>
-          </div>
+        <section className="flex flex-1 min-h-0 w-full">
+          <Editor
+            grapesjs={grapesjs}
+            onEditor={(editor) => handleEditorReady(editor)}
+            options={{
+              height: "100%",
+              width: "100%",
+              storageManager: false,
+              canvas: {
+                styles: [],
+              },
+              deviceManager: {
+                devices: [
+                  {
+                    name: "Desktop",
+                    width: "",
+                  },
+                  {
+                    name: "Tablet",
+                    width: "768px",
+                    widthMedia: "992px",
+                  },
+                  {
+                    name: "Mobile",
+                    width: "320px",
+                    widthMedia: "768px",
+                  },
+                ],
+              },
+            }}
+            className="gjs-editor w-full h-full"
+            style={{ height: "100%", width: "100%" }}
+          />
         </section>
       </main>
     </div>

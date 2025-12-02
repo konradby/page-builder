@@ -24,3 +24,88 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* GrapesJS Editor Styles */
+.gjs-editor {
+  background: #1e293b;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.gjs-editor-wrapper {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Toolbar i panele */
+.gjs-pn-panels {
+  background: #1e293b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gjs-pn-btn {
+  color: #e2e8f0;
+}
+
+.gjs-pn-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Canvas wypełnia całą przestrzeń */
+.gjs-cv-canvas {
+  background: #0f172a;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.gjs-cv-canvas iframe {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.gjs-frame {
+  background: #020617;
+  width: 100%;
+  height: 100%;
+}
+
+/* Usuń szarą przestrzeń z edytora */
+.gjs-editor .gjs-cv-canvas {
+  margin: 0;
+  padding: 0;
+}
+
+.gjs-editor .gjs-frame {
+  margin: 0;
+  padding: 0;
+}
+
+/* Panel boczny (layers, style, etc.) */
+.gjs-pn-panel {
+  background: #1e293b;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gjs-pn-panel .gjs-pn-views-container {
+  background: #1e293b;
+}
+
+/* Główny kontener edytora */
+.gjs-editor .gjs-blocks-c {
+  background: #1e293b;
+}
+
+.gjs-editor .gjs-sm-sector {
+  background: #1e293b;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
