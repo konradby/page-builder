@@ -13,6 +13,45 @@ export const beautyPreset = {
             color: #1f2937;
             font-family: 'Cormorant Garamond', 'Georgia', serif;
           }
+          .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid rgba(192, 132, 252, 0.2);
+            padding: 24px 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+          }
+          .topbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+          .logo {
+            font-size: 28px;
+            font-weight: 400;
+            color: #4c1d95;
+            letter-spacing: 2px;
+            text-decoration: none;
+          }
+          .nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+          }
+          .nav a {
+            color: #6b21a8;
+            text-decoration: none;
+            font-size: 15px;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            font-weight: 400;
+          }
+          .nav a:hover {
+            color: #4c1d95;
+          }
           .hero {
             padding: 100px 32px;
             text-align: center;
@@ -399,6 +438,50 @@ export const beautyPreset = {
             transform: translateY(-3px);
             box-shadow: 0 6px 35px rgba(0, 0, 0, 0.3);
           }
+          .footer {
+            background: #ffffff;
+            border-top: 1px solid rgba(192, 132, 252, 0.2);
+            padding: 80px 32px 40px;
+          }
+          .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+          }
+          .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+          }
+          .footer-section h3 {
+            font-size: 20px;
+            margin: 0 0 24px;
+            color: #4c1d95;
+            font-weight: 400;
+            letter-spacing: 1px;
+          }
+          .footer-section p,
+          .footer-section a {
+            font-size: 15px;
+            color: #6b21a8;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 300;
+            font-style: italic;
+          }
+          .footer-section a:hover {
+            color: #4c1d95;
+          }
+          .footer-bottom {
+            border-top: 1px solid rgba(192, 132, 252, 0.2);
+            padding-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #9333ea;
+            font-weight: 300;
+          }
           @media (max-width: 768px) {
             .hero h1 {
               font-size: 48px;
@@ -414,6 +497,18 @@ export const beautyPreset = {
         </style>
       </head>
       <body>
+        <header class="topbar">
+          <div class="topbar-container">
+            <a href="#" class="logo">Beauty</a>
+            <nav class="nav">
+              <a href="#">Produkty</a>
+              <a href="#">O nas</a>
+              <a href="#">Poradnik</a>
+              <a href="#">Kontakt</a>
+            </nav>
+          </div>
+        </header>
+
         <section class="hero">
           <div class="hero-content">
             <div class="hero-badge">✨ Nowa Kolekcja</div>
@@ -564,6 +659,40 @@ export const beautyPreset = {
             <a href="#">Zapisz się Teraz</a>
           </div>
         </section>
+
+        <footer class="footer">
+          <div class="footer-container">
+            <div class="footer-grid">
+              <div class="footer-section">
+                <h3>Beauty</h3>
+                <p>Ekskluzywne kosmetyki stworzone z myślą o Twojej skórze. Naturalne składniki i luksusowa formuła.</p>
+              </div>
+              <div class="footer-section">
+                <h3>Produkty</h3>
+                <a href="#">Makijaż</a>
+                <a href="#">Pielęgnacja</a>
+                <a href="#">Usta</a>
+                <a href="#">Highlighter</a>
+              </div>
+              <div class="footer-section">
+                <h3>Informacje</h3>
+                <a href="#">O nas</a>
+                <a href="#">Kontakt</a>
+                <a href="#">Zwroty</a>
+                <a href="#">Dostawa</a>
+              </div>
+              <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>email@beauty.pl</p>
+                <p>+48 123 456 789</p>
+                <p>ul. Piękna 1<br>00-000 Warszawa</p>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <p>&copy; 2024 Beauty. Wszystkie prawa zastrzeżone.</p>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   `,

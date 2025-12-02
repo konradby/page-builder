@@ -14,6 +14,45 @@ export const elegantPreset = {
             font-family: 'Cormorant Garamond', 'Georgia', serif;
             line-height: 1.7;
           }
+          .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e5e5e5;
+            padding: 20px 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+          }
+          .topbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+          .logo {
+            font-size: 24px;
+            font-weight: 400;
+            color: #2c2c2c;
+            letter-spacing: 2px;
+            text-decoration: none;
+          }
+          .nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+          }
+          .nav a {
+            color: #6a6a6a;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            font-weight: 300;
+          }
+          .nav a:hover {
+            color: #2c2c2c;
+          }
           .hero {
             padding: 140px 32px;
             text-align: center;
@@ -262,6 +301,50 @@ export const elegantPreset = {
             background: #fafafa;
             color: #2c2c2c;
           }
+          .footer {
+            background: #2c2c2c;
+            color: #fafafa;
+            padding: 80px 32px 40px;
+          }
+          .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+          }
+          .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+          }
+          .footer-section h3 {
+            font-size: 18px;
+            margin: 0 0 24px;
+            color: #fafafa;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+          }
+          .footer-section p,
+          .footer-section a {
+            font-size: 14px;
+            color: #d4d4d4;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 300;
+          }
+          .footer-section a:hover {
+            color: #fafafa;
+          }
+          .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 40px;
+            text-align: center;
+            font-size: 14px;
+            color: #8a8a8a;
+            font-weight: 300;
+          }
           .divider {
             height: 1px;
             background: #e5e5e5;
@@ -285,6 +368,18 @@ export const elegantPreset = {
         </style>
       </head>
       <body>
+        <header class="topbar">
+          <div class="topbar-container">
+            <a href="#" class="logo">Studio</a>
+            <nav class="nav">
+              <a href="#">O nas</a>
+              <a href="#">Projekty</a>
+              <a href="#">Usługi</a>
+              <a href="#">Kontakt</a>
+            </nav>
+          </div>
+        </header>
+
         <section class="hero">
           <div class="hero-content">
             <div class="hero-subtitle">Minimalistyczna Elegancja</div>
@@ -409,6 +504,39 @@ export const elegantPreset = {
             <a href="#">Skontaktuj się</a>
           </div>
         </section>
+
+        <footer class="footer">
+          <div class="footer-container">
+            <div class="footer-grid">
+              <div class="footer-section">
+                <h3>Studio</h3>
+                <p>Tworzymy eleganckie rozwiązania projektowe, które łączą estetykę z funkcjonalnością.</p>
+              </div>
+              <div class="footer-section">
+                <h3>Nawigacja</h3>
+                <a href="#">O nas</a>
+                <a href="#">Projekty</a>
+                <a href="#">Usługi</a>
+                <a href="#">Kontakt</a>
+              </div>
+              <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>email@studio.pl</p>
+                <p>+48 123 456 789</p>
+                <p>ul. Przykładowa 1<br>00-000 Warszawa</p>
+              </div>
+              <div class="footer-section">
+                <h3>Śledź nas</h3>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">Behance</a>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <p>&copy; 2024 Studio. Wszystkie prawa zastrzeżone.</p>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   `,

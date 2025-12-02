@@ -13,6 +13,46 @@ export const fashionPreset = {
             color: #f5f5f5;
             font-family: 'Playfair Display', 'Georgia', serif;
           }
+          .topbar {
+            background: #0a0a0a;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 24px 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+          }
+          .topbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+          .logo {
+            font-size: 28px;
+            font-weight: 300;
+            color: #f5f5f5;
+            letter-spacing: 4px;
+            text-decoration: none;
+            text-transform: uppercase;
+          }
+          .nav {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+          }
+          .nav a {
+            color: #d4d4d4;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            font-weight: 300;
+          }
+          .nav a:hover {
+            color: #f5f5f5;
+          }
           .hero {
             padding: 120px 32px;
             text-align: center;
@@ -223,6 +263,52 @@ export const fashionPreset = {
             background: transparent;
             color: #f5f5f5;
           }
+          .footer {
+            background: #0a0a0a;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 80px 32px 40px;
+          }
+          .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+          }
+          .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px;
+            margin-bottom: 60px;
+          }
+          .footer-section h3 {
+            font-size: 16px;
+            margin: 0 0 24px;
+            color: #f5f5f5;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+          }
+          .footer-section p,
+          .footer-section a {
+            font-size: 14px;
+            color: #8a8a8a;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 300;
+            letter-spacing: 1px;
+          }
+          .footer-section a:hover {
+            color: #f5f5f5;
+          }
+          .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 40px;
+            text-align: center;
+            font-size: 13px;
+            color: #6a6a6a;
+            font-weight: 300;
+            letter-spacing: 1px;
+          }
           @media (max-width: 768px) {
             .hero h1 {
               font-size: 48px;
@@ -237,6 +323,18 @@ export const fashionPreset = {
         </style>
       </head>
       <body>
+        <header class="topbar">
+          <div class="topbar-container">
+            <a href="#" class="logo">Fashion</a>
+            <nav class="nav">
+              <a href="#">Kolekcje</a>
+              <a href="#">O nas</a>
+              <a href="#">Kontakt</a>
+              <a href="#">Koszyk</a>
+            </nav>
+          </div>
+        </header>
+
         <section class="hero">
           <div class="hero-content">
             <p style="letter-spacing: 0.4em; text-transform: uppercase; font-size: 12px; color: #a3a3a3; margin-bottom: 16px;">
@@ -324,6 +422,40 @@ export const fashionPreset = {
           </p>
           <a href="#">Zapisz się teraz</a>
         </section>
+
+        <footer class="footer">
+          <div class="footer-container">
+            <div class="footer-grid">
+              <div class="footer-section">
+                <h3>Fashion</h3>
+                <p>Elegancja w każdym detalu. Odkryj naszą ekskluzywną kolekcję ubrań i akcesoriów.</p>
+              </div>
+              <div class="footer-section">
+                <h3>Kolekcje</h3>
+                <a href="#">Wiosenna</a>
+                <a href="#">Biznesowa</a>
+                <a href="#">Zimowa</a>
+                <a href="#">Akcesoria</a>
+              </div>
+              <div class="footer-section">
+                <h3>Informacje</h3>
+                <a href="#">O nas</a>
+                <a href="#">Kontakt</a>
+                <a href="#">Zwroty</a>
+                <a href="#">Dostawa</a>
+              </div>
+              <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>email@fashion.pl</p>
+                <p>+48 123 456 789</p>
+                <p>ul. Modowa 1<br>00-000 Warszawa</p>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <p>&copy; 2024 Fashion. Wszystkie prawa zastrzeżone.</p>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   `,
