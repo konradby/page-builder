@@ -14,7 +14,7 @@ export const elegantPreset = {
             font-family: 'Cormorant Garamond', 'Georgia', serif;
             line-height: 1.7;
           }
-          .topbar {
+          .elegant-topbar {
             background: #ffffff;
             border-bottom: 1px solid #e5e5e5;
             padding: 20px 32px;
@@ -22,26 +22,26 @@ export const elegantPreset = {
             top: 0;
             z-index: 100;
           }
-          .topbar-container {
+          .elegant-topbar-container {
             max-width: 1200px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
           }
-          .logo {
+          .elegant-logo {
             font-size: 24px;
             font-weight: 400;
             color: #2c2c2c;
             letter-spacing: 2px;
             text-decoration: none;
           }
-          .nav {
+          .elegant-nav {
             display: flex;
             gap: 40px;
             align-items: center;
           }
-          .nav a {
+          .elegant-nav a {
             color: #6a6a6a;
             text-decoration: none;
             font-size: 14px;
@@ -50,20 +50,20 @@ export const elegantPreset = {
             transition: color 0.3s;
             font-weight: 300;
           }
-          .nav a:hover {
+          .elegant-nav a:hover {
             color: #2c2c2c;
           }
-          .hero {
+          .elegant-hero {
             padding: 140px 32px;
             text-align: center;
             background: #f5f5f5;
             position: relative;
           }
-          .hero-content {
+          .elegant-hero-content {
             max-width: 800px;
             margin: 0 auto;
           }
-          .hero-subtitle {
+          .elegant-hero-subtitle {
             font-size: 14px;
             letter-spacing: 4px;
             text-transform: uppercase;
@@ -71,7 +71,7 @@ export const elegantPreset = {
             margin-bottom: 32px;
             font-weight: 300;
           }
-          .hero h1 {
+          .elegant-hero h1 {
             font-size: 64px;
             margin: 0 0 32px;
             font-weight: 300;
@@ -79,20 +79,20 @@ export const elegantPreset = {
             letter-spacing: 2px;
             line-height: 1.2;
           }
-          .hero p {
+          .elegant-hero p {
             font-size: 20px;
             margin: 0 0 48px;
             color: #6a6a6a;
             font-weight: 300;
             line-height: 1.8;
           }
-          .hero-cta {
+          .elegant-hero-cta {
             display: flex;
             justify-content: center;
             gap: 16px;
             flex-wrap: wrap;
           }
-          .hero-cta a {
+          .elegant-hero-cta a {
             padding: 16px 40px;
             border-radius: 0;
             text-decoration: none;
@@ -103,43 +103,43 @@ export const elegantPreset = {
             transition: all 0.3s;
             border: 1px solid #2c2c2c;
           }
-          .hero-cta a.primary {
+          .elegant-hero-cta a.elegant-primary {
             background: #2c2c2c;
             color: #fafafa;
             border-color: #2c2c2c;
           }
-          .hero-cta a.primary:hover {
+          .elegant-hero-cta a.elegant-primary:hover {
             background: #1a1a1a;
           }
-          .hero-cta a.secondary {
+          .elegant-hero-cta a.elegant-secondary {
             background: transparent;
             color: #2c2c2c;
             border-color: #8a8a8a;
           }
-          .hero-cta a.secondary:hover {
+          .elegant-hero-cta a.elegant-secondary:hover {
             background: #f5f5f5;
             border-color: #2c2c2c;
           }
-          .content-section {
+          .elegant-content-section {
             padding: 100px 32px;
             background: #ffffff;
           }
-          .content-container {
+          .elegant-content-container {
             max-width: 1200px;
             margin: 0 auto;
           }
-          .section-header {
+          .elegant-section-header {
             text-align: center;
             margin-bottom: 80px;
           }
-          .section-header h2 {
+          .elegant-section-header h2 {
             font-size: 48px;
             margin: 0 0 20px;
             color: #2c2c2c;
             font-weight: 300;
             letter-spacing: 2px;
           }
-          .section-header p {
+          .elegant-section-header p {
             font-size: 18px;
             color: #8a8a8a;
             margin: 0;
@@ -148,93 +148,93 @@ export const elegantPreset = {
             margin-left: auto;
             margin-right: auto;
           }
-          .features-grid {
+          .elegant-features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 60px;
             margin-top: 60px;
           }
-          .feature-item {
+          .elegant-feature-item {
             text-align: center;
           }
-          .feature-number {
+          .elegant-feature-number {
             font-size: 48px;
             color: #d4d4d4;
             margin-bottom: 24px;
             font-weight: 300;
             letter-spacing: 1px;
           }
-          .feature-item h3 {
+          .elegant-feature-item h3 {
             font-size: 24px;
             margin: 0 0 16px;
             color: #2c2c2c;
             font-weight: 400;
             letter-spacing: 1px;
           }
-          .feature-item p {
+          .elegant-feature-item p {
             font-size: 16px;
             color: #6a6a6a;
             line-height: 1.8;
             margin: 0;
             font-weight: 300;
           }
-          .gallery {
+          .elegant-gallery {
             padding: 100px 32px;
             background: #f5f5f5;
           }
-          .gallery-grid {
+          .elegant-gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 40px;
             max-width: 1400px;
             margin: 0 auto;
           }
-          .gallery-item {
+          .elegant-gallery-item {
             background: #ffffff;
             padding: 60px 40px;
             text-align: center;
             border: 1px solid #e5e5e5;
             transition: all 0.3s;
           }
-          .gallery-item:hover {
+          .elegant-gallery-item:hover {
             border-color: #d4d4d4;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
           }
-          .gallery-icon {
+          .elegant-gallery-icon {
             font-size: 64px;
             color: #b8b8b8;
             margin-bottom: 32px;
             opacity: 0.6;
           }
-          .gallery-item h3 {
+          .elegant-gallery-item h3 {
             font-size: 22px;
             margin: 0 0 16px;
             color: #2c2c2c;
             font-weight: 400;
             letter-spacing: 1px;
           }
-          .gallery-item p {
+          .elegant-gallery-item p {
             font-size: 15px;
             color: #8a8a8a;
             line-height: 1.8;
             margin: 0;
             font-weight: 300;
           }
-          .testimonials {
+          .elegant-testimonials {
             padding: 100px 32px;
             background: #ffffff;
           }
-          .testimonials-grid {
+          .elegant-testimonials-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
             gap: 60px;
             max-width: 1200px;
             margin: 0 auto;
           }
-          .testimonial-item {
+          .elegant-testimonial-item {
             text-align: center;
           }
-          .testimonial-quote {
+          .elegant-testimonial-quote {
             font-size: 24px;
             line-height: 1.8;
             color: #2c2c2c;
@@ -243,7 +243,7 @@ export const elegantPreset = {
             font-weight: 300;
             position: relative;
           }
-          .testimonial-quote::before {
+          .elegant-testimonial-quote::before {
             content: '"';
             font-size: 80px;
             color: #e5e5e5;
@@ -253,38 +253,38 @@ export const elegantPreset = {
             font-family: Georgia, serif;
             line-height: 1;
           }
-          .testimonial-author {
+          .elegant-testimonial-author {
             font-size: 16px;
             color: #8a8a8a;
             letter-spacing: 1px;
             text-transform: uppercase;
             font-weight: 300;
           }
-          .cta-section {
+          .elegant-cta-section {
             padding: 120px 32px;
             text-align: center;
             background: #2c2c2c;
             color: #fafafa;
           }
-          .cta-content {
+          .elegant-cta-content {
             max-width: 700px;
             margin: 0 auto;
           }
-          .cta-section h2 {
+          .elegant-cta-section h2 {
             font-size: 56px;
             margin: 0 0 32px;
             color: #fafafa;
             font-weight: 300;
             letter-spacing: 2px;
           }
-          .cta-section p {
+          .elegant-cta-section p {
             font-size: 18px;
             color: #d4d4d4;
             margin: 0 0 48px;
             line-height: 1.8;
             font-weight: 300;
           }
-          .cta-section a {
+          .elegant-cta-section a {
             display: inline-block;
             padding: 18px 50px;
             background: transparent;
@@ -297,26 +297,26 @@ export const elegantPreset = {
             border: 1px solid #fafafa;
             transition: all 0.3s;
           }
-          .cta-section a:hover {
+          .elegant-cta-section a:hover {
             background: #fafafa;
             color: #2c2c2c;
           }
-          .footer {
+          .elegant-footer {
             background: #2c2c2c;
             color: #fafafa;
             padding: 80px 32px 40px;
           }
-          .footer-container {
+          .elegant-footer-container {
             max-width: 1200px;
             margin: 0 auto;
           }
-          .footer-grid {
+          .elegant-footer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 60px;
             margin-bottom: 60px;
           }
-          .footer-section h3 {
+          .elegant-footer-section h3 {
             font-size: 18px;
             margin: 0 0 24px;
             color: #fafafa;
@@ -324,8 +324,8 @@ export const elegantPreset = {
             letter-spacing: 2px;
             text-transform: uppercase;
           }
-          .footer-section p,
-          .footer-section a {
+          .elegant-footer-section p,
+          .elegant-footer-section a {
             font-size: 14px;
             color: #d4d4d4;
             line-height: 1.8;
@@ -334,10 +334,10 @@ export const elegantPreset = {
             margin-bottom: 12px;
             font-weight: 300;
           }
-          .footer-section a:hover {
+          .elegant-footer-section a:hover {
             color: #fafafa;
           }
-          .footer-bottom {
+          .elegant-footer-bottom {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding-top: 40px;
             text-align: center;
@@ -345,33 +345,33 @@ export const elegantPreset = {
             color: #8a8a8a;
             font-weight: 300;
           }
-          .divider {
+          .elegant-divider {
             height: 1px;
             background: #e5e5e5;
             max-width: 1200px;
             margin: 80px auto;
           }
           @media (max-width: 768px) {
-            .hero h1 {
+            .elegant-hero h1 {
               font-size: 42px;
             }
-            .section-header h2 {
+            .elegant-section-header h2 {
               font-size: 36px;
             }
-            .cta-section h2 {
+            .elegant-cta-section h2 {
               font-size: 40px;
             }
-            .testimonial-quote {
+            .elegant-testimonial-quote {
               font-size: 20px;
             }
           }
         </style>
       </head>
       <body>
-        <header class="topbar">
-          <div class="topbar-container">
-            <a href="#" class="logo">Studio</a>
-            <nav class="nav">
+        <header class="elegant-topbar">
+          <div class="elegant-topbar-container">
+            <a href="#" class="elegant-logo">Studio</a>
+            <nav class="elegant-nav">
               <a href="#">O nas</a>
               <a href="#">Projekty</a>
               <a href="#">Usługi</a>
@@ -380,46 +380,46 @@ export const elegantPreset = {
           </div>
         </header>
 
-        <section class="hero">
-          <div class="hero-content">
-            <div class="hero-subtitle">Minimalistyczna Elegancja</div>
+        <section class="elegant-hero">
+          <div class="elegant-hero-content">
+            <div class="elegant-hero-subtitle">Minimalistyczna Elegancja</div>
             <h1>Stwórz Niezapomniane Doświadczenie</h1>
             <p>
               Wierzymy w siłę prostoty i precyzji. Każdy detal jest przemyślany, 
               każdy element ma swoje miejsce. Odkryj piękno w minimalizmie.
             </p>
-            <div class="hero-cta">
-              <a href="#" class="primary">Rozpocznij</a>
-              <a href="#" class="secondary">Dowiedz się więcej</a>
+            <div class="elegant-hero-cta">
+              <a href="#" class="elegant-primary">Rozpocznij</a>
+              <a href="#" class="elegant-secondary">Dowiedz się więcej</a>
             </div>
           </div>
         </section>
 
-        <section class="content-section">
-          <div class="content-container">
-            <div class="section-header">
+        <section class="elegant-content-section">
+          <div class="elegant-content-container">
+            <div class="elegant-section-header">
               <h2>Nasze Zasady</h2>
               <p>Filozofia, która przyświeca każdemu naszemu projektowi</p>
             </div>
-            <div class="features-grid">
-              <div class="feature-item">
-                <div class="feature-number">01</div>
+            <div class="elegant-features-grid">
+              <div class="elegant-feature-item">
+                <div class="elegant-feature-number">01</div>
                 <h3>Prostota</h3>
                 <p>
                   Wierzymy, że mniej znaczy więcej. Każdy element jest celowy 
                   i przemyślany, tworząc harmonijną całość bez zbędnych ozdób.
                 </p>
               </div>
-              <div class="feature-item">
-                <div class="feature-number">02</div>
+              <div class="elegant-feature-item">
+                <div class="elegant-feature-number">02</div>
                 <h3>Precyzja</h3>
                 <p>
                   Dbałość o szczegóły to podstawa. Każdy aspekt projektu jest 
                   dopracowany do perfekcji, zapewniając spójność i profesjonalizm.
                 </p>
               </div>
-              <div class="feature-item">
-                <div class="feature-number">03</div>
+              <div class="elegant-feature-item">
+                <div class="elegant-feature-number">03</div>
                 <h3>Funkcjonalność</h3>
                 <p>
                   Piękno idzie w parze z użytecznością. Projektujemy rozwiązania, 
@@ -430,33 +430,33 @@ export const elegantPreset = {
           </div>
         </section>
 
-        <div class="divider"></div>
+        <div class="elegant-divider"></div>
 
-        <section class="gallery">
-          <div class="content-container">
-            <div class="section-header">
+        <section class="elegant-gallery">
+          <div class="elegant-content-container">
+            <div class="elegant-section-header">
               <h2>Nasze Projekty</h2>
               <p>Przykłady naszych realizacji</p>
             </div>
-            <div class="gallery-grid">
-              <div class="gallery-item">
-                <div class="gallery-icon">◼</div>
+            <div class="elegant-gallery-grid">
+              <div class="elegant-gallery-item">
+                <div class="elegant-gallery-icon">◼</div>
                 <h3>Branding</h3>
                 <p>
                   Kompleksowe projekty identyfikacji wizualnej, które budują 
                   silną i spójną markę.
                 </p>
               </div>
-              <div class="gallery-item">
-                <div class="gallery-icon">◼</div>
+              <div class="elegant-gallery-item">
+                <div class="elegant-gallery-icon">◼</div>
                 <h3>Design</h3>
                 <p>
                   Eleganckie rozwiązania projektowe, które łączą estetykę 
                   z funkcjonalnością.
                 </p>
               </div>
-              <div class="gallery-item">
-                <div class="gallery-icon">◼</div>
+              <div class="elegant-gallery-item">
+                <div class="elegant-gallery-icon">◼</div>
                 <h3>Strategia</h3>
                 <p>
                   Przemyślane podejście do każdego projektu, oparte na 
@@ -467,35 +467,35 @@ export const elegantPreset = {
           </div>
         </section>
 
-        <div class="divider"></div>
+        <div class="elegant-divider"></div>
 
-        <section class="testimonials">
-          <div class="content-container">
-            <div class="section-header">
+        <section class="elegant-testimonials">
+          <div class="elegant-content-container">
+            <div class="elegant-section-header">
               <h2>Opinie</h2>
               <p>Co mówią nasi klienci</p>
             </div>
-            <div class="testimonials-grid">
-              <div class="testimonial-item">
-                <p class="testimonial-quote">
+            <div class="elegant-testimonials-grid">
+              <div class="elegant-testimonial-item">
+                <p class="elegant-testimonial-quote">
                   Współpraca przebiegła w sposób profesjonalny i bezproblemowy. 
                   Rezultat przerósł nasze oczekiwania.
                 </p>
-                <div class="testimonial-author">Jan Kowalski, CEO</div>
+                <div class="elegant-testimonial-author">Jan Kowalski, CEO</div>
               </div>
-              <div class="testimonial-item">
-                <p class="testimonial-quote">
+              <div class="elegant-testimonial-item">
+                <p class="elegant-testimonial-quote">
                   Elegancja i prostota w każdym detalu. Projekt idealnie odzwierciedla 
                   wartości naszej marki.
                 </p>
-                <div class="testimonial-author">Anna Nowak, Dyrektor Marketingu</div>
+                <div class="elegant-testimonial-author">Anna Nowak, Dyrektor Marketingu</div>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="cta-section">
-          <div class="cta-content">
+        <section class="elegant-cta-section">
+          <div class="elegant-cta-content">
             <h2>Rozpocznijmy Współpracę</h2>
             <p>
               Jesteśmy gotowi, aby pomóc Ci stworzyć coś wyjątkowego. 
@@ -505,34 +505,34 @@ export const elegantPreset = {
           </div>
         </section>
 
-        <footer class="footer">
-          <div class="footer-container">
-            <div class="footer-grid">
-              <div class="footer-section">
+        <footer class="elegant-footer">
+          <div class="elegant-footer-container">
+            <div class="elegant-footer-grid">
+              <div class="elegant-footer-section">
                 <h3>Studio</h3>
                 <p>Tworzymy eleganckie rozwiązania projektowe, które łączą estetykę z funkcjonalnością.</p>
               </div>
-              <div class="footer-section">
+              <div class="elegant-footer-section">
                 <h3>Nawigacja</h3>
                 <a href="#">O nas</a>
                 <a href="#">Projekty</a>
                 <a href="#">Usługi</a>
                 <a href="#">Kontakt</a>
               </div>
-              <div class="footer-section">
+              <div class="elegant-footer-section">
                 <h3>Kontakt</h3>
                 <p>email@studio.pl</p>
                 <p>+48 123 456 789</p>
                 <p>ul. Przykładowa 1<br>00-000 Warszawa</p>
               </div>
-              <div class="footer-section">
+              <div class="elegant-footer-section">
                 <h3>Śledź nas</h3>
                 <a href="#">Instagram</a>
                 <a href="#">LinkedIn</a>
                 <a href="#">Behance</a>
               </div>
             </div>
-            <div class="footer-bottom">
+            <div class="elegant-footer-bottom">
               <p>&copy; 2024 Studio. Wszystkie prawa zastrzeżone.</p>
             </div>
           </div>

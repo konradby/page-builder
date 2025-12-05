@@ -13,14 +13,14 @@ export const kidsPreset = {
             color: #1f2937;
             font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
           }
-          .hero {
+          .kids-hero {
             padding: 80px 32px;
             text-align: center;
             background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #f97316 100%);
             position: relative;
             overflow: hidden;
           }
-          .hero::before {
+          .kids-hero::before {
             content: '🎈';
             position: absolute;
             top: 20px;
@@ -29,7 +29,7 @@ export const kidsPreset = {
             opacity: 0.3;
             animation: float 3s ease-in-out infinite;
           }
-          .hero::after {
+          .kids-hero::after {
             content: '⭐';
             position: absolute;
             bottom: 30px;
@@ -42,18 +42,18 @@ export const kidsPreset = {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-20px); }
           }
-          .hero-content {
+          .kids-hero-content {
             position: relative;
             z-index: 1;
           }
-          .hero h1 {
+          .kids-hero h1 {
             font-size: 64px;
             margin: 0 0 24px;
             color: #ffffff;
             text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
             font-weight: 700;
           }
-          .hero p {
+          .kids-hero p {
             font-size: 22px;
             max-width: 650px;
             margin: 0 auto 40px;
@@ -61,13 +61,13 @@ export const kidsPreset = {
             text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
             font-weight: 500;
           }
-          .hero-cta {
+          .kids-hero-cta {
             display: flex;
             justify-content: center;
             gap: 20px;
             flex-wrap: wrap;
           }
-          .hero-cta a {
+          .kids-hero-cta a {
             padding: 18px 40px;
             border-radius: 50px;
             text-decoration: none;
@@ -76,49 +76,49 @@ export const kidsPreset = {
             transition: all 0.3s;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
           }
-          .hero-cta a.primary {
+          .kids-hero-cta a.kids-primary {
             background: #ffffff;
             color: #f97316;
           }
-          .hero-cta a.primary:hover {
+          .kids-hero-cta a.kids-primary:hover {
             transform: translateY(-3px);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
           }
-          .hero-cta a.secondary {
+          .kids-hero-cta a.kids-secondary {
             background: #10b981;
             color: #ffffff;
           }
-          .hero-cta a.secondary:hover {
+          .kids-hero-cta a.kids-secondary:hover {
             background: #059669;
             transform: translateY(-3px);
           }
-          .products {
+          .kids-products {
             padding: 80px 32px;
             background: #ffffff;
           }
-          .products-header {
+          .kids-products-header {
             text-align: center;
             margin-bottom: 60px;
           }
-          .products-header h2 {
+          .kids-products-header h2 {
             font-size: 52px;
             margin: 0 0 16px;
             color: #1f2937;
             font-weight: 700;
           }
-          .products-header p {
+          .kids-products-header p {
             font-size: 20px;
             color: #6b7280;
             margin: 0;
           }
-          .products-grid {
+          .kids-products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 32px;
             max-width: 1400px;
             margin: 0 auto;
           }
-          .product-card {
+          .kids-product-card {
             background: #ffffff;
             border-radius: 24px;
             overflow: hidden;
@@ -126,12 +126,12 @@ export const kidsPreset = {
             transition: transform 0.3s, box-shadow 0.3s;
             border: 4px solid transparent;
           }
-          .product-card:hover {
+          .kids-product-card:hover {
             transform: translateY(-8px);
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
             border-color: #fbbf24;
           }
-          .product-image {
+          .kids-product-image {
             width: 100%;
             height: 280px;
             background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
@@ -140,28 +140,28 @@ export const kidsPreset = {
             justify-content: center;
             font-size: 80px;
           }
-          .product-info {
+          .kids-product-info {
             padding: 24px;
           }
-          .product-info h3 {
+          .kids-product-info h3 {
             font-size: 24px;
             margin: 0 0 12px;
             color: #1f2937;
             font-weight: 700;
           }
-          .product-info p {
+          .kids-product-info p {
             font-size: 16px;
             color: #6b7280;
             margin: 0 0 16px;
             line-height: 1.5;
           }
-          .product-price {
+          .kids-product-price {
             font-size: 28px;
             font-weight: 700;
             color: #f97316;
             margin-bottom: 16px;
           }
-          .product-btn {
+          .kids-product-btn {
             display: inline-block;
             padding: 12px 24px;
             background: #fbbf24;
@@ -171,63 +171,63 @@ export const kidsPreset = {
             font-weight: 700;
             transition: all 0.3s;
           }
-          .product-btn:hover {
+          .kids-product-btn:hover {
             background: #f59e0b;
             transform: scale(1.05);
           }
-          .features {
+          .kids-features {
             padding: 80px 32px;
             background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
           }
-          .features-grid {
+          .kids-features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 40px;
             max-width: 1200px;
             margin: 0 auto;
           }
-          .feature-card {
+          .kids-feature-card {
             text-align: center;
             background: #ffffff;
             padding: 32px 24px;
             border-radius: 20px;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
           }
-          .feature-icon {
+          .kids-feature-icon {
             font-size: 64px;
             margin-bottom: 20px;
           }
-          .feature-card h3 {
+          .kids-feature-card h3 {
             font-size: 22px;
             margin: 0 0 12px;
             color: #1f2937;
             font-weight: 700;
           }
-          .feature-card p {
+          .kids-feature-card p {
             font-size: 16px;
             color: #6b7280;
             line-height: 1.6;
             margin: 0;
           }
-          .cta-section {
+          .kids-cta-section {
             padding: 100px 32px;
             text-align: center;
             background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
           }
-          .cta-section h2 {
+          .kids-cta-section h2 {
             font-size: 56px;
             margin: 0 0 24px;
             color: #1f2937;
             font-weight: 700;
           }
-          .cta-section p {
+          .kids-cta-section p {
             font-size: 22px;
             color: #6b7280;
             max-width: 650px;
             margin: 0 auto 40px;
             font-weight: 500;
           }
-          .cta-section a {
+          .kids-cta-section a {
             display: inline-block;
             padding: 20px 50px;
             background: #f97316;
@@ -239,110 +239,110 @@ export const kidsPreset = {
             box-shadow: 0 4px 15px rgba(249, 115, 22, 0.4);
             transition: all 0.3s;
           }
-          .cta-section a:hover {
+          .kids-cta-section a:hover {
             background: #ea580c;
             transform: translateY(-3px);
             box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
           }
           @media (max-width: 768px) {
-            .hero h1 {
+            .kids-hero h1 {
               font-size: 42px;
             }
-            .products-header h2 {
+            .kids-products-header h2 {
               font-size: 36px;
             }
-            .cta-section h2 {
+            .kids-cta-section h2 {
               font-size: 40px;
             }
           }
         </style>
       </head>
       <body>
-        <section class="hero">
-          <div class="hero-content">
+        <section class="kids-hero">
+          <div class="kids-hero-content">
             <h1>🎉 Świat Pełen Kolorów! 🎉</h1>
             <p>
               Odkryj naszą magiczną kolekcję ubrań i zabawek dla dzieci. 
               Bezpieczne, kolorowe i pełne radości produkty, które pokochają Twoje maluchy!
             </p>
-            <div class="hero-cta">
-              <a href="#" class="primary">Zobacz Kolekcję</a>
-              <a href="#" class="secondary">🎁 Promocje</a>
+            <div class="kids-hero-cta">
+              <a href="#" class="kids-primary">Zobacz Kolekcję</a>
+              <a href="#" class="kids-secondary">🎁 Promocje</a>
             </div>
           </div>
         </section>
 
-        <section class="products">
-          <div class="products-header">
+        <section class="kids-products">
+          <div class="kids-products-header">
             <h2>Nasze Produkty</h2>
             <p>Wszystko, czego potrzebuje Twoje dziecko</p>
           </div>
-          <div class="products-grid">
-            <article class="product-card">
-              <div class="product-image">👕</div>
-              <div class="product-info">
+          <div class="kids-products-grid">
+            <article class="kids-product-card">
+              <div class="kids-product-image">👕</div>
+              <div class="kids-product-info">
                 <h3>Ubranka dla Maluchów</h3>
                 <p>Materiały przyjazne dla skóry, wygodne i kolorowe ubranka w różnych rozmiarach.</p>
-                <div class="product-price">od 49 zł</div>
-                <a href="#" class="product-btn">Kup Teraz</a>
+                <div class="kids-product-price">od 49 zł</div>
+                <a href="#" class="kids-product-btn">Kup Teraz</a>
               </div>
             </article>
-            <article class="product-card">
-              <div class="product-image">🧸</div>
-              <div class="product-info">
+            <article class="kids-product-card">
+              <div class="kids-product-image">🧸</div>
+              <div class="kids-product-info">
                 <h3>Zabawki Edukacyjne</h3>
                 <p>Rozwijające kreatywność i wyobraźnię zabawki, które uczą przez zabawę.</p>
-                <div class="product-price">od 39 zł</div>
-                <a href="#" class="product-btn">Kup Teraz</a>
+                <div class="kids-product-price">od 39 zł</div>
+                <a href="#" class="kids-product-btn">Kup Teraz</a>
               </div>
             </article>
-            <article class="product-card">
-              <div class="product-image">👟</div>
-              <div class="product-info">
+            <article class="kids-product-card">
+              <div class="kids-product-image">👟</div>
+              <div class="kids-product-info">
                 <h3>Buty Sportowe</h3>
                 <p>Wygodne i trwałe buty idealne do zabawy i aktywności na świeżym powietrzu.</p>
-                <div class="product-price">od 89 zł</div>
-                <a href="#" class="product-btn">Kup Teraz</a>
+                <div class="kids-product-price">od 89 zł</div>
+                <a href="#" class="kids-product-btn">Kup Teraz</a>
               </div>
             </article>
-            <article class="product-card">
-              <div class="product-image">🎨</div>
-              <div class="product-info">
+            <article class="kids-product-card">
+              <div class="kids-product-image">🎨</div>
+              <div class="kids-product-info">
                 <h3>Zestawy Kreatywne</h3>
                 <p>Farby, kredki, plastelina i inne materiały do twórczej zabawy dla małych artystów.</p>
-                <div class="product-price">od 29 zł</div>
-                <a href="#" class="product-btn">Kup Teraz</a>
+                <div class="kids-product-price">od 29 zł</div>
+                <a href="#" class="kids-product-btn">Kup Teraz</a>
               </div>
             </article>
           </div>
         </section>
 
-        <section class="features">
-          <div class="features-grid">
-            <div class="feature-card">
-              <div class="feature-icon">✅</div>
+        <section class="kids-features">
+          <div class="kids-features-grid">
+            <div class="kids-feature-card">
+              <div class="kids-feature-icon">✅</div>
               <h3>Bezpieczne Materiały</h3>
               <p>Wszystkie produkty są certyfikowane i wykonane z bezpiecznych, nietoksycznych materiałów.</p>
             </div>
-            <div class="feature-card">
-              <div class="feature-icon">🎨</div>
+            <div class="kids-feature-card">
+              <div class="kids-feature-icon">🎨</div>
               <h3>Kolorowe Wzory</h3>
               <p>Radosne kolory i przyjazne wzory, które rozwijają wyobraźnię i sprawiają radość.</p>
             </div>
-            <div class="feature-card">
-              <div class="feature-icon">📏</div>
+            <div class="kids-feature-card">
+              <div class="kids-feature-icon">📏</div>
               <h3>Różne Rozmiary</h3>
               <p>Dostępne rozmiary od 0 do 14 lat, aby dopasować produkty do każdego dziecka.</p>
             </div>
-            <div class="feature-card">
-              <div class="feature-icon">🚚</div>
+            <div class="kids-feature-card">
+              <div class="kids-feature-icon">🚚</div>
               <h3>Szybka Dostawa</h3>
               <p>Darmowa dostawa przy zamówieniach powyżej 150 zł. Realizacja w 24-48 godzin.</p>
             </div>
           </div>
         </section>
 
-        <section class="cta-section">
+        <section class="kids-cta-section">
           <h2>🎁 Dołącz do Klubu Malucha!</h2>
           <p>
             Zapisz się do naszego newslettera i otrzymaj 20% zniżki na pierwsze zamówienie. 

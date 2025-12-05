@@ -13,23 +13,23 @@ export const leadCapturePreset = {
             color: #f8fafc;
             font-family: 'General Sans', Arial, sans-serif;
           }
-          .hero {
+          .lead-hero {
             padding: 72px 32px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 48px;
             align-items: center;
           }
-          .hero h1 {
+          .lead-hero h1 {
             font-size: 54px;
             margin: 0 0 20px;
           }
-          .hero p {
+          .lead-hero p {
             font-size: 20px;
             margin: 0 0 28px;
             color: #cbd5f5;
           }
-          .form-card {
+          .lead-form-card {
             border-radius: 32px;
             padding: 28px;
             background: rgba(15, 23, 42, 0.9);
@@ -64,28 +64,28 @@ export const leadCapturePreset = {
             color: #030712;
             cursor: pointer;
           }
-          .social-proof {
+          .lead-social-proof {
             padding: 48px 32px 64px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 24px;
           }
-          .proof-card {
+          .lead-proof-card {
             border-radius: 24px;
             padding: 24px;
             border: 1px solid rgba(148, 163, 184, 0.2);
             background: rgba(15, 23, 42, 0.65);
           }
-          .proof-card h4 {
+          .lead-proof-card h4 {
             margin: 12px 0 8px;
           }
-          .metrics {
+          .lead-metrics {
             display: flex;
             gap: 24px;
             flex-wrap: wrap;
             padding: 0 32px 72px;
           }
-          .metric {
+          .lead-metric {
             flex: 1;
             min-width: 180px;
             border-radius: 24px;
@@ -93,7 +93,7 @@ export const leadCapturePreset = {
             background: rgba(20, 184, 166, 0.08);
             border: 1px solid rgba(20, 184, 166, 0.2);
           }
-          .metric strong {
+          .lead-metric strong {
             display: block;
             font-size: 42px;
             margin-bottom: 8px;
@@ -101,7 +101,7 @@ export const leadCapturePreset = {
         </style>
       </head>
       <body>
-        <section class="hero">
+        <section class="lead-hero">
           <div>
             <p style="letter-spacing: 0.4em; text-transform: uppercase; font-size: 12px; color:#34d399;">
               Shopable capture
@@ -111,18 +111,18 @@ export const leadCapturePreset = {
               Wstaw gotowy formularz, który zapisuje dane do Twojego CRM. Dopisz dodatkowe pytanie
               i ustaw walidację zanim uruchomisz kampanię.
             </p>
-            <div class="metrics">
-              <div class="metric">
+            <div class="lead-metrics">
+              <div class="lead-metric">
                 <strong>+42%</strong>
                 <span>więcej leadów vs standardowy układ</span>
               </div>
-              <div class="metric">
+              <div class="lead-metric">
                 <strong>3 min</strong>
                 <span>czas potrzebny na wdrożenie edytora</span>
               </div>
             </div>
           </div>
-          <form class="form-card">
+          <form class="lead-form-card">
             <label>Imię i firma</label>
             <input type="text" placeholder="np. Anna z FlowLabs" />
             <label>Email</label>
@@ -133,22 +133,22 @@ export const leadCapturePreset = {
           </form>
         </section>
 
-        <section class="social-proof">
-          <article class="proof-card">
+        <section class="lead-social-proof">
+          <article class="lead-proof-card">
             <p style="text-transform: uppercase; letter-spacing: 0.4em; font-size: 12px; color:#94a3b8;">
               Opinie
             </p>
             <h4>„Zastąpiliśmy dotychczasowe formularze Shopable i zwiększyliśmy konwersję o 30%.”</h4>
             <p style="color:#94a3b8;">— Marta, Growth Lead w Liviu</p>
           </article>
-          <article class="proof-card">
+          <article class="lead-proof-card">
             <p style="text-transform: uppercase; letter-spacing: 0.4em; font-size: 12px; color:#94a3b8;">
               Automatyzacja
             </p>
             <h4>Automatyczny sync z HubSpot i Salesforce.</h4>
             <p style="color:#94a3b8;">Dane trafiają do pipeline'u bez konieczności kodowania.</p>
           </article>
-          <article class="proof-card">
+          <article class="lead-proof-card">
             <p style="text-transform: uppercase; letter-spacing: 0.4em; font-size: 12px; color:#94a3b8;">
               Bezpieczeństwo
             </p>

@@ -13,7 +13,7 @@ export const fashionPreset = {
             color: #f5f5f5;
             font-family: 'Playfair Display', 'Georgia', serif;
           }
-          .topbar {
+          .fashion-topbar {
             background: #0a0a0a;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             padding: 24px 32px;
@@ -21,14 +21,14 @@ export const fashionPreset = {
             top: 0;
             z-index: 100;
           }
-          .topbar-container {
+          .fashion-topbar-container {
             max-width: 1400px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
           }
-          .logo {
+          .fashion-logo {
             font-size: 28px;
             font-weight: 300;
             color: #f5f5f5;
@@ -36,12 +36,12 @@ export const fashionPreset = {
             text-decoration: none;
             text-transform: uppercase;
           }
-          .nav {
+          .fashion-nav {
             display: flex;
             gap: 48px;
             align-items: center;
           }
-          .nav a {
+          .fashion-nav a {
             color: #d4d4d4;
             text-decoration: none;
             font-size: 13px;
@@ -50,17 +50,17 @@ export const fashionPreset = {
             transition: color 0.3s;
             font-weight: 300;
           }
-          .nav a:hover {
+          .fashion-nav a:hover {
             color: #f5f5f5;
           }
-          .hero {
+          .fashion-hero {
             padding: 120px 32px;
             text-align: center;
             background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
             position: relative;
             overflow: hidden;
           }
-          .hero::before {
+          .fashion-hero::before {
             content: '';
             position: absolute;
             top: 0;
@@ -69,18 +69,18 @@ export const fashionPreset = {
             bottom: 0;
             background: radial-gradient(circle at 30% 50%, rgba(255, 182, 193, 0.1) 0%, transparent 50%);
           }
-          .hero-content {
+          .fashion-hero-content {
             position: relative;
             z-index: 1;
           }
-          .hero h1 {
+          .fashion-hero h1 {
             font-size: 72px;
             margin: 0 0 24px;
             letter-spacing: 4px;
             font-weight: 300;
             text-transform: uppercase;
           }
-          .hero p {
+          .fashion-hero p {
             font-size: 20px;
             max-width: 600px;
             margin: 0 auto 40px;
@@ -88,13 +88,13 @@ export const fashionPreset = {
             font-style: italic;
             letter-spacing: 1px;
           }
-          .hero-cta {
+          .fashion-hero-cta {
             display: flex;
             justify-content: center;
             gap: 16px;
             flex-wrap: wrap;
           }
-          .hero-cta a {
+          .fashion-hero-cta a {
             padding: 16px 40px;
             border-radius: 0;
             text-decoration: none;
@@ -104,53 +104,53 @@ export const fashionPreset = {
             font-size: 14px;
             transition: all 0.3s;
           }
-          .hero-cta a.primary {
+          .fashion-hero-cta a.fashion-primary {
             background: #f5f5f5;
             color: #0a0a0a;
             border: 2px solid #f5f5f5;
           }
-          .hero-cta a.primary:hover {
+          .fashion-hero-cta a.fashion-primary:hover {
             background: transparent;
             color: #f5f5f5;
           }
-          .hero-cta a.secondary {
+          .fashion-hero-cta a.fashion-secondary {
             border: 2px solid #f5f5f5;
             color: #f5f5f5;
             background: transparent;
           }
-          .hero-cta a.secondary:hover {
+          .fashion-hero-cta a.fashion-secondary:hover {
             background: #f5f5f5;
             color: #0a0a0a;
           }
-          .collection {
+          .fashion-collection {
             padding: 80px 32px;
             background: #0a0a0a;
           }
-          .collection-header {
+          .fashion-collection-header {
             text-align: center;
             margin-bottom: 60px;
           }
-          .collection-header h2 {
+          .fashion-collection-header h2 {
             font-size: 48px;
             margin: 0 0 16px;
             letter-spacing: 3px;
             font-weight: 300;
             text-transform: uppercase;
           }
-          .collection-header p {
+          .fashion-collection-header p {
             font-size: 18px;
             color: #a3a3a3;
             font-style: italic;
             letter-spacing: 1px;
           }
-          .collection-grid {
+          .fashion-collection-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 32px;
             max-width: 1400px;
             margin: 0 auto;
           }
-          .collection-item {
+          .fashion-collection-item {
             position: relative;
             overflow: hidden;
             background: #1a1a1a;
@@ -158,10 +158,10 @@ export const fashionPreset = {
             cursor: pointer;
             transition: transform 0.3s;
           }
-          .collection-item:hover {
+          .fashion-collection-item:hover {
             transform: translateY(-8px);
           }
-          .collection-item-image {
+          .fashion-collection-item-image {
             width: 100%;
             height: 100%;
             background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
@@ -171,7 +171,7 @@ export const fashionPreset = {
             font-size: 48px;
             color: #404040;
           }
-          .collection-item-overlay {
+          .fashion-collection-item-overlay {
             position: absolute;
             bottom: 0;
             left: 0;
@@ -181,72 +181,72 @@ export const fashionPreset = {
             transform: translateY(100%);
             transition: transform 0.3s;
           }
-          .collection-item:hover .collection-item-overlay {
+          .fashion-collection-item:hover .fashion-collection-item-overlay {
             transform: translateY(0);
           }
-          .collection-item h3 {
+          .fashion-collection-item h3 {
             font-size: 20px;
             margin: 0 0 8px;
             letter-spacing: 1px;
             text-transform: uppercase;
           }
-          .collection-item p {
+          .fashion-collection-item p {
             font-size: 16px;
             color: #a3a3a3;
             margin: 0;
           }
-          .features {
+          .fashion-features {
             padding: 80px 32px;
             background: #1a1a1a;
           }
-          .features-grid {
+          .fashion-features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 48px;
             max-width: 1200px;
             margin: 0 auto;
           }
-          .feature-item {
+          .fashion-feature-item {
             text-align: center;
           }
-          .feature-icon {
+          .fashion-feature-icon {
             font-size: 48px;
             margin-bottom: 24px;
             color: #f5f5f5;
           }
-          .feature-item h3 {
+          .fashion-feature-item h3 {
             font-size: 20px;
             margin: 0 0 12px;
             letter-spacing: 1px;
             text-transform: uppercase;
             font-weight: 400;
           }
-          .feature-item p {
+          .fashion-feature-item p {
             font-size: 16px;
             color: #a3a3a3;
             line-height: 1.6;
             margin: 0;
           }
-          .cta-section {
+          .fashion-cta-section {
             padding: 100px 32px;
             text-align: center;
             background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
           }
-          .cta-section h2 {
+          .fashion-cta-section h2 {
             font-size: 56px;
             margin: 0 0 24px;
             letter-spacing: 3px;
             font-weight: 300;
             text-transform: uppercase;
           }
-          .cta-section p {
+          .fashion-cta-section p {
             font-size: 20px;
             color: #a3a3a3;
             max-width: 600px;
             margin: 0 auto 40px;
             font-style: italic;
           }
-          .cta-section a {
+          .fashion-cta-section a {
             display: inline-block;
             padding: 18px 48px;
             background: #f5f5f5;
@@ -259,26 +259,26 @@ export const fashionPreset = {
             border: 2px solid #f5f5f5;
             transition: all 0.3s;
           }
-          .cta-section a:hover {
+          .fashion-cta-section a:hover {
             background: transparent;
             color: #f5f5f5;
           }
-          .footer {
+          .fashion-footer {
             background: #0a0a0a;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding: 80px 32px 40px;
           }
-          .footer-container {
+          .fashion-footer-container {
             max-width: 1400px;
             margin: 0 auto;
           }
-          .footer-grid {
+          .fashion-footer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 60px;
             margin-bottom: 60px;
           }
-          .footer-section h3 {
+          .fashion-footer-section h3 {
             font-size: 16px;
             margin: 0 0 24px;
             color: #f5f5f5;
@@ -286,8 +286,8 @@ export const fashionPreset = {
             letter-spacing: 3px;
             text-transform: uppercase;
           }
-          .footer-section p,
-          .footer-section a {
+          .fashion-footer-section p,
+          .fashion-footer-section a {
             font-size: 14px;
             color: #8a8a8a;
             line-height: 1.8;
@@ -297,10 +297,10 @@ export const fashionPreset = {
             font-weight: 300;
             letter-spacing: 1px;
           }
-          .footer-section a:hover {
+          .fashion-footer-section a:hover {
             color: #f5f5f5;
           }
-          .footer-bottom {
+          .fashion-footer-bottom {
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             padding-top: 40px;
             text-align: center;
@@ -310,23 +310,23 @@ export const fashionPreset = {
             letter-spacing: 1px;
           }
           @media (max-width: 768px) {
-            .hero h1 {
+            .fashion-hero h1 {
               font-size: 48px;
             }
-            .collection-header h2 {
+            .fashion-collection-header h2 {
               font-size: 36px;
             }
-            .cta-section h2 {
+            .fashion-cta-section h2 {
               font-size: 40px;
             }
           }
         </style>
       </head>
       <body>
-        <header class="topbar">
-          <div class="topbar-container">
-            <a href="#" class="logo">Fashion</a>
-            <nav class="nav">
+        <header class="fashion-topbar">
+          <div class="fashion-topbar-container">
+            <a href="#" class="fashion-logo">Fashion</a>
+            <nav class="fashion-nav">
               <a href="#">Kolekcje</a>
               <a href="#">O nas</a>
               <a href="#">Kontakt</a>
@@ -335,8 +335,8 @@ export const fashionPreset = {
           </div>
         </header>
 
-        <section class="hero">
-          <div class="hero-content">
+        <section class="fashion-hero">
+          <div class="fashion-hero-content">
             <p style="letter-spacing: 0.4em; text-transform: uppercase; font-size: 12px; color: #a3a3a3; margin-bottom: 16px;">
               Nowa Kolekcja
             </p>
@@ -345,43 +345,43 @@ export const fashionPreset = {
               Odkryj naszą najnowszą kolekcję, gdzie klasyka spotyka się z nowoczesnością. 
               Stwórz swój unikalny styl z naszymi ekskluzywnymi projektami.
             </p>
-            <div class="hero-cta">
-              <a href="#" class="primary">Przeglądaj kolekcję</a>
-              <a href="#" class="secondary">O nas</a>
+            <div class="fashion-hero-cta">
+              <a href="#" class="fashion-primary">Przeglądaj kolekcję</a>
+              <a href="#" class="fashion-secondary">O nas</a>
             </div>
           </div>
         </section>
 
-        <section class="collection">
-          <div class="collection-header">
+        <section class="fashion-collection">
+          <div class="fashion-collection-header">
             <h2>Nasze Kolekcje</h2>
             <p>Wybierz styl, który najlepiej Cię definiuje</p>
           </div>
-          <div class="collection-grid">
-            <article class="collection-item">
-              <div class="collection-item-image">👗</div>
-              <div class="collection-item-overlay">
+          <div class="fashion-collection-grid">
+            <article class="fashion-collection-item">
+              <div class="fashion-collection-item-image">👗</div>
+              <div class="fashion-collection-item-overlay">
                 <h3>Kolekcja Wiosenna</h3>
                 <p>Świeże kolory i lekkie materiały</p>
               </div>
             </article>
-            <article class="collection-item">
-              <div class="collection-item-image">👔</div>
-              <div class="collection-item-overlay">
+            <article class="fashion-collection-item">
+              <div class="fashion-collection-item-image">👔</div>
+              <div class="fashion-collection-item-overlay">
                 <h3>Elegancja Biznesowa</h3>
                 <p>Klasyczne fasony dla profesjonalistów</p>
               </div>
             </article>
-            <article class="collection-item">
-              <div class="collection-item-image">👠</div>
-              <div class="collection-item-overlay">
+            <article class="fashion-collection-item">
+              <div class="fashion-collection-item-image">👠</div>
+              <div class="fashion-collection-item-overlay">
                 <h3>Akcesoria Premium</h3>
                 <p>Dopełnij swój look wyjątkowymi dodatkami</p>
               </div>
             </article>
-            <article class="collection-item">
-              <div class="collection-item-image">🧥</div>
-              <div class="collection-item-overlay">
+            <article class="fashion-collection-item">
+              <div class="fashion-collection-item-image">🧥</div>
+              <div class="fashion-collection-item-overlay">
                 <h3>Kolekcja Zimowa</h3>
                 <p>Ciepło i styl w jednym</p>
               </div>
@@ -389,32 +389,32 @@ export const fashionPreset = {
           </div>
         </section>
 
-        <section class="features">
-          <div class="features-grid">
-            <div class="feature-item">
-              <div class="feature-icon">✨</div>
+        <section class="fashion-features">
+          <div class="fashion-features-grid">
+            <div class="fashion-feature-item">
+              <div class="fashion-feature-icon">✨</div>
               <h3>Premium Quality</h3>
               <p>Wszystkie nasze produkty są wykonane z najwyższej jakości materiałów, gwarantując trwałość i komfort.</p>
             </div>
-            <div class="feature-item">
-              <div class="feature-icon">🌍</div>
+            <div class="fashion-feature-item">
+              <div class="fashion-feature-icon">🌍</div>
               <h3>Zrównoważona Moda</h3>
               <p>Dbamy o środowisko, oferując ekologiczne rozwiązania w każdej kolekcji.</p>
             </div>
-            <div class="feature-item">
-              <div class="feature-icon">🚚</div>
+            <div class="fashion-feature-item">
+              <div class="fashion-feature-icon">🚚</div>
               <h3>Darmowa Dostawa</h3>
               <p>Bezpłatna dostawa przy zamówieniach powyżej 500 zł. Szybka realizacja w 24-48h.</p>
             </div>
-            <div class="feature-item">
-              <div class="feature-icon">↩️</div>
+            <div class="fashion-feature-item">
+              <div class="fashion-feature-icon">↩️</div>
               <h3>Łatwe Zwroty</h3>
               <p>Masz 30 dni na zwrot produktu. Proces zwrotu jest prosty i bezproblemowy.</p>
             </div>
           </div>
         </section>
 
-        <section class="cta-section">
+        <section class="fashion-cta-section">
           <h2>Dołącz do nas</h2>
           <p>
             Zapisz się do naszego newslettera i otrzymaj 15% zniżki na pierwsze zamówienie. 
@@ -423,35 +423,35 @@ export const fashionPreset = {
           <a href="#">Zapisz się teraz</a>
         </section>
 
-        <footer class="footer">
-          <div class="footer-container">
-            <div class="footer-grid">
-              <div class="footer-section">
+        <footer class="fashion-footer">
+          <div class="fashion-footer-container">
+            <div class="fashion-footer-grid">
+              <div class="fashion-footer-section">
                 <h3>Fashion</h3>
                 <p>Elegancja w każdym detalu. Odkryj naszą ekskluzywną kolekcję ubrań i akcesoriów.</p>
               </div>
-              <div class="footer-section">
+              <div class="fashion-footer-section">
                 <h3>Kolekcje</h3>
                 <a href="#">Wiosenna</a>
                 <a href="#">Biznesowa</a>
                 <a href="#">Zimowa</a>
                 <a href="#">Akcesoria</a>
               </div>
-              <div class="footer-section">
+              <div class="fashion-footer-section">
                 <h3>Informacje</h3>
                 <a href="#">O nas</a>
                 <a href="#">Kontakt</a>
                 <a href="#">Zwroty</a>
                 <a href="#">Dostawa</a>
               </div>
-              <div class="footer-section">
+              <div class="fashion-footer-section">
                 <h3>Kontakt</h3>
                 <p>email@fashion.pl</p>
                 <p>+48 123 456 789</p>
                 <p>ul. Modowa 1<br>00-000 Warszawa</p>
               </div>
             </div>
-            <div class="footer-bottom">
+            <div class="fashion-footer-bottom">
               <p>&copy; 2024 Fashion. Wszystkie prawa zastrzeżone.</p>
             </div>
           </div>
