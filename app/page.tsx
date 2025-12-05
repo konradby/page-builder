@@ -1,5 +1,6 @@
 "use client";
 
+// Force rebuild
 import { useCallback, useMemo, useState } from "react";
 import { SideChat } from "./components/side-chat/SideChat";
 import type { ChatMessage } from "./components/side-chat/ChatMessages";
@@ -10,17 +11,20 @@ import {
   type LandingPresetId,
 } from "./landing-presets";
 import { VisualEditor } from "./components/visual-editor/VisualEditor";
+import { TemplateSelector } from "./components/TemplateSelector";
 
+// Home component
 export default function Home() {
   const [activeVariant, setActiveVariant] = useState<LandingPresetId>(
     DEFAULT_LANDING_PRESET
   );
+  const [showTemplateSelector, setShowTemplateSelector] = useState(true);
   const [chatHistory, setChatHistory] = useState<ChatMessage[]>([
     {
       id: 1,
       author: "Shopable AI",
       content:
-        "Cześć! Opowiedz proszę, co chcesz zbudować a zrobie to za Ciebie.",
+        "Cześć! Opowiedz proszę, co chcesz zbudować a zrobię to za Ciebie.",
       timestamp: new Date().toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
@@ -33,6 +37,7 @@ export default function Home() {
 
   const handleSuggestionApply = useCallback((variant: LandingPresetId) => {
     setActiveVariant(variant);
+    setShowTemplateSelector(false);
   }, []);
 
   const handleSendMessage = useCallback((message: string) => {
@@ -102,6 +107,10 @@ export default function Home() {
 
         <VisualEditor activeVariant={activeVariant} isLoading={isProcessing} />
       </main>
+
+      {showTemplateSelector && (
+        <TemplateSelector onSelect={handleSuggestionApply} />
+      )}
     </div>
   );
 }
