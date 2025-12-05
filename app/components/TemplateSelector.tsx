@@ -2,6 +2,8 @@ import type { LandingPresetId } from "../landing-presets";
 import { LANDING_PRESET_ORDER, landingPresets } from "../landing-presets";
 
 const PRESET_IMAGES: Record<LandingPresetId, string> = {
+  universal:
+    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop",
   fashion:
     "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=800&auto=format&fit=crop",
   kids: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?q=80&w=800&auto=format&fit=crop",
