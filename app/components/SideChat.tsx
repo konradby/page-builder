@@ -14,21 +14,25 @@ type SideChatProps = {
   chatHistory: ChatMessage[];
   suggestions: Suggestion[];
   onSuggestionSelect: (id: LandingPresetId) => void;
+  onSendMessage: (message: string) => void;
 };
 
 export function SideChat({
   chatHistory,
   suggestions,
   onSuggestionSelect,
+  onSendMessage,
 }: SideChatProps) {
   return (
-    <section className="flex h-1/2 flex-col border-b border-gray-200 bg-white px-6 py-6 shadow-sm lg:h-auto lg:w-[420px] lg:border-b-0 lg:border-r">
+    <section className="flex h-full lg:h-dvh flex-col border-b border-gray-200 bg-white px-6 py-6 shadow-sm lg:w-[420px] lg:border-b-0 lg:border-r">
       <ChatHeader />
 
-      <div className="flex flex-1 flex-col gap-4 overflow-hidden">
-        <ChatMessages messages={chatHistory} />
+      <div className="flex flex-1 flex-col gap-4 overflow-hidden min-h-0">
+        <div className="flex-1 overflow-y-auto rounded-xl bg-gray-50">
+          <ChatMessages messages={chatHistory} />
+        </div>
 
-        <div className="space-y-3">
+        <div className="space-y-3 shrink-0">
           <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
             <p className="text-xs uppercase tracking-[0.25em] text-gray-500">
               Podpowiedzi
@@ -52,7 +56,7 @@ export function SideChat({
             </div>
           </div>
 
-          <PromptInput />
+          <PromptInput onSend={onSendMessage} />
           <PoweredBy />
         </div>
       </div>

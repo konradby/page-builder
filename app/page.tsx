@@ -6,39 +6,13 @@ import type { Editor as GrapesEditor } from "grapesjs";
 import "grapesjs/dist/css/grapes.min.css";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SideChat } from "./components/SideChat";
+import type { ChatMessage } from "./components/ChatMessages";
 import {
   DEFAULT_LANDING_PRESET,
   LANDING_PRESET_ORDER,
   landingPresets,
   type LandingPresetId,
 } from "./landing-presets";
-
-const chatHistory = [
-  {
-    id: 1,
-    author: "shopable AI",
-    content:
-      "Cześć! Opowiedz proszę, co chcesz zbudować – pomogę przygotować strukturę strony.",
-    timestamp: "12:02",
-    assistant: true,
-  },
-  {
-    id: 2,
-    author: "Ty",
-    content:
-      "Potrzebuję prostego landing page z wielkim hero i sekcją funkcji pod spodem.",
-    timestamp: "12:03",
-    assistant: false,
-  },
-  {
-    id: 3,
-    author: "shopable AI",
-    content:
-      "Brzmi dobrze. Dodajmy CTA w hero i trzy kafle funkcji – mogę też dorzucić sekcję opinii klientów.",
-    timestamp: "12:03",
-    assistant: true,
-  },
-];
 
 // Funkcja pomocnicza do wyciągnięcia body content i CSS z pełnego HTML
 function extractBodyAndStyles(fullHtml: string): { body: string; css: string } {
@@ -62,6 +36,19 @@ export default function Home() {
   const [activeVariant, setActiveVariant] = useState<LandingPresetId>(
     DEFAULT_LANDING_PRESET
   );
+  const [chatHistory, setChatHistory] = useState<ChatMessage[]>([
+    {
+      id: 1,
+      author: "Shopable AI",
+      content:
+        "Cześć! Opowiedz proszę, co chcesz zbudować a zrobie to za Ciebie.",
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      assistant: true,
+    },
+  ]);
 
   const loadPresetToEditor = useCallback(
     (variant: LandingPresetId, editor: GrapesEditor) => {
@@ -92,6 +79,49 @@ export default function Home() {
     setActiveVariant(variant);
   }, []);
 
+  const handleSendMessage = useCallback((message: string) => {
+    const newMessage: ChatMessage = {
+      id: Date.now(),
+      author: "Ty",
+      content: message,
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      assistant: false,
+    };
+
+    setChatHistory((prev) => [...prev, newMessage]);
+
+    const processingMessageId = Date.now() + 1;
+    const processingMessage: ChatMessage = {
+      id: processingMessageId,
+      author: "Shopable AI",
+      content: "Już dostosowuję, za chwilę będzie gotowe...",
+      timestamp: new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      }),
+      assistant: true,
+      isLoading: true,
+    };
+    setChatHistory((prev) => [...prev, processingMessage]);
+
+    setTimeout(() => {
+      setChatHistory((prev) =>
+        prev.map((msg) =>
+          msg.id === processingMessageId
+            ? {
+                ...msg,
+                content: "Gotowe, co jeszcze mogę dla Ciebie zrobić?",
+                isLoading: false,
+              }
+            : msg
+        )
+      );
+    }, 3000);
+  }, []);
+
   const suggestions = useMemo(
     () =>
       LANDING_PRESET_ORDER.map((variant) => ({
@@ -109,6 +139,7 @@ export default function Home() {
           chatHistory={chatHistory}
           suggestions={suggestions}
           onSuggestionSelect={handleSuggestionApply}
+          onSendMessage={handleSendMessage}
         />
 
         <section className="flex flex-1 min-h-0 w-full">

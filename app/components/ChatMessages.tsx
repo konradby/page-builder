@@ -1,9 +1,12 @@
+import { Spinner } from "./Spinner";
+
 export type ChatMessage = {
   id: number;
   author: string;
   content: string;
   timestamp: string;
   assistant: boolean;
+  isLoading?: boolean;
 };
 
 type ChatMessagesProps = {
@@ -12,7 +15,7 @@ type ChatMessagesProps = {
 
 export function ChatMessages({ messages }: ChatMessagesProps) {
   return (
-    <div className="space-y-4 overflow-y-auto rounded-xl bg-gray-50 p-4">
+    <div className="space-y-4 p-4">
       {messages.map((message) => (
         <article
           key={message.id}
@@ -26,7 +29,10 @@ export function ChatMessages({ messages }: ChatMessagesProps) {
             <span>{message.author}</span>
             <time className="text-gray-400">{message.timestamp}</time>
           </div>
-          <p>{message.content}</p>
+          <div className="flex items-center gap-2">
+            <p>{message.content}</p>
+            {message.isLoading && <Spinner />}
+          </div>
         </article>
       ))}
     </div>
