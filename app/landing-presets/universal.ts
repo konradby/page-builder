@@ -20,11 +20,12 @@ export const universalPreset = {
 
           .universal-body {
             margin: 0;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Helvetica Neue', Helvetica, Arial, sans-serif;
             color: var(--universal-text-main);
             line-height: 1.47059;
             letter-spacing: -0.022em;
             -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             background-color: var(--universal-white);
           }
 
@@ -73,6 +74,8 @@ export const universalPreset = {
           .universal-nav-links {
             display: flex;
             gap: 40px;
+            align-items: center;
+            margin: 0 60px;
           }
 
           .universal-nav-links a {
@@ -81,6 +84,7 @@ export const universalPreset = {
             font-weight: 400;
             opacity: 0.8;
             transition: opacity 0.3s;
+            white-space: nowrap;
           }
 
           .universal-nav-links a:hover {
@@ -417,61 +421,61 @@ export const universalPreset = {
           }
         </style>
       </head>
-      <body>
-        <header class="u-header">
-          <div class="u-container">
-            <div class="u-nav-wrapper">
-              <a href="#" class="u-logo">
+      <body class="universal-body">
+        <header class="universal-header">
+          <div class="universal-container">
+            <div class="universal-nav-wrapper">
+              <a href="#" class="universal-logo">
                 Universal
               </a>
-              <nav class="u-nav-links">
+              <nav class="universal-nav-links">
                 <a href="#">Funkcje</a>
                 <a href="#">Rozwiązania</a>
                 <a href="#">Dla biznesu</a>
                 <a href="#">Wsparcie</a>
               </nav>
               <div style="display: flex; gap: 12px; align-items: center;">
-                 <a href="#" class="u-btn u-btn-primary">Kup</a>
+                 <a href="#" class="universal-btn universal-btn-primary">Kup</a>
               </div>
             </div>
           </div>
         </header>
 
-        <section class="u-hero">
-          <div class="u-container">
-            <div class="u-hero-content">
-              <span class="u-badge">Nowość</span>
+        <section class="universal-hero">
+          <div class="universal-container">
+            <div class="universal-hero-content">
+              <span class="universal-badge">Nowość</span>
               <h1>Universal Pro</h1>
               <p>
                 Moc, której potrzebujesz. Prostota, którą pokochasz.
               </p>
-              <div class="u-hero-actions">
-                <a href="#" class="u-btn u-btn-primary">Kup</a>
-                <a href="#" class="u-btn u-btn-outline">Dowiedz się więcej ></a>
+              <div class="universal-hero-actions">
+                <a href="#" class="universal-btn universal-btn-primary">Kup</a>
+                <a href="#" class="universal-btn universal-btn-outline">Dowiedz się więcej ></a>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="u-features">
-          <div class="u-container">
-            <div class="u-section-header">
+        <section class="universal-features">
+          <div class="universal-container">
+            <div class="universal-section-header">
               <h2>Genialnie prosty.</h2>
               <p>Zaprojektowany tak, aby każdy mógł z niego korzystać od pierwszej chwili.</p>
             </div>
-            <div class="u-features-grid">
-              <div class="u-feature-card">
-                <div class="u-icon-box">⚡</div>
+            <div class="universal-features-grid">
+              <div class="universal-feature-card">
+                <div class="universal-icon-box">⚡</div>
                 <h3>Niesamowita wydajność</h3>
                 <p>Zoptymalizowany kod zapewnia błyskawiczne ładowanie i płynne działanie.</p>
               </div>
-              <div class="u-feature-card">
-                <div class="u-icon-box">🔒</div>
+              <div class="universal-feature-card">
+                <div class="universal-icon-box">🔒</div>
                 <h3>Prywatność w standardzie</h3>
                 <p>Twoje dane należą tylko do Ciebie. Bezpieczeństwo wbudowane w rdzeń systemu.</p>
               </div>
-              <div class="u-feature-card">
-                <div class="u-icon-box">♻️</div>
+              <div class="universal-feature-card">
+                <div class="universal-icon-box">♻️</div>
                 <h3>Ekosystem</h3>
                 <p>Wszystkie Twoje urządzenia współpracują ze sobą w idealnej harmonii.</p>
               </div>
@@ -479,44 +483,44 @@ export const universalPreset = {
           </div>
         </section>
 
-        <section class="u-stats">
-          <div class="u-container">
-            <div class="u-stats-grid">
+        <section class="universal-stats">
+          <div class="universal-container">
+            <div class="universal-stats-grid">
               <div>
-                <div class="u-stat-number">M1</div>
-                <div class="u-stat-label">Czip nowej generacji</div>
+                <div class="universal-stat-number">M1</div>
+                <div class="universal-stat-label">Czip nowej generacji</div>
               </div>
               <div>
-                <div class="u-stat-number">5G</div>
-                <div class="u-stat-label">Superszybka łączność</div>
+                <div class="universal-stat-number">5G</div>
+                <div class="universal-stat-label">Superszybka łączność</div>
               </div>
               <div>
-                <div class="u-stat-number">XDR</div>
-                <div class="u-stat-label">Wyświetlacz Retina</div>
+                <div class="universal-stat-number">XDR</div>
+                <div class="universal-stat-label">Wyświetlacz Retina</div>
               </div>
               <div>
-                <div class="u-stat-number">24h</div>
-                <div class="u-stat-label">Praca na baterii</div>
+                <div class="universal-stat-number">24h</div>
+                <div class="universal-stat-label">Praca na baterii</div>
               </div>
             </div>
           </div>
         </section>
 
-        <section class="u-cta">
-          <div class="u-container">
-            <div class="u-cta-card">
-              <div class="u-cta-content">
+        <section class="universal-cta">
+          <div class="universal-container">
+            <div class="universal-cta-card">
+              <div class="universal-cta-content">
                 <h2>Universal Pro.</h2>
                 <p>Najbardziej zaawansowany system, jaki kiedykolwiek stworzyliśmy.</p>
-                <a href="#" class="u-btn u-btn-black">Kup Universal Pro</a>
+                <a href="#" class="universal-btn universal-btn-black">Kup Universal Pro</a>
               </div>
             </div>
           </div>
         </section>
 
-        <footer class="u-footer">
-          <div class="u-container">
-            <div class="u-footer-bottom">
+        <footer class="universal-footer">
+          <div class="universal-container">
+            <div class="universal-footer-bottom">
               <div>&copy; 2024 Universal Inc. Wszelkie prawa zastrzeżone.</div>
               <div style="display: flex; gap: 20px;">
                 <a href="#">Polityka prywatności</a>
