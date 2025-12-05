@@ -22,11 +22,14 @@ function extractBodyAndStyles(fullHtml: string): { body: string; css: string } {
   return { body: bodyWithStyles, css };
 }
 
+import { EditorLoader } from "./EditorLoader";
+
 interface VisualEditorProps {
   activeVariant: LandingPresetId;
+  isLoading?: boolean;
 }
 
-export function VisualEditor({ activeVariant }: VisualEditorProps) {
+export function VisualEditor({ activeVariant, isLoading }: VisualEditorProps) {
   const editorRef = useRef<GrapesEditor | null>(null);
 
   const loadPresetToEditor = useCallback(
@@ -55,7 +58,7 @@ export function VisualEditor({ activeVariant }: VisualEditorProps) {
   }, [activeVariant, loadPresetToEditor]);
 
   return (
-    <section className="flex flex-1 min-h-0 w-full">
+    <section className="flex flex-1 min-h-0 w-full relative">
       <Editor
         grapesjs={grapesjs}
         onEditor={(editor) => handleEditorReady(editor)}
@@ -88,6 +91,7 @@ export function VisualEditor({ activeVariant }: VisualEditorProps) {
         className="gjs-editor w-full h-full"
         style={{ height: "100%", width: "100%" }}
       />
+      {isLoading && <EditorLoader />}
     </section>
   );
 }

@@ -29,11 +29,14 @@ export default function Home() {
     },
   ]);
 
+  const [isProcessing, setIsProcessing] = useState(false);
+
   const handleSuggestionApply = useCallback((variant: LandingPresetId) => {
     setActiveVariant(variant);
   }, []);
 
   const handleSendMessage = useCallback((message: string) => {
+    setIsProcessing(true);
     const newMessage: ChatMessage = {
       id: Date.now(),
       author: "Ty",
@@ -62,6 +65,7 @@ export default function Home() {
     setChatHistory((prev) => [...prev, processingMessage]);
 
     setTimeout(() => {
+      setIsProcessing(false);
       setChatHistory((prev) =>
         prev.map((msg) =>
           msg.id === processingMessageId
@@ -96,7 +100,7 @@ export default function Home() {
           onSendMessage={handleSendMessage}
         />
 
-        <VisualEditor activeVariant={activeVariant} />
+        <VisualEditor activeVariant={activeVariant} isLoading={isProcessing} />
       </main>
     </div>
   );
