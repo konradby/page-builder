@@ -1,10 +1,6 @@
 "use client";
 
-import { Editor } from "@grapesjs/react";
-import grapesjs from "grapesjs";
-import type { Editor as GrapesEditor } from "grapesjs";
-import "grapesjs/dist/css/grapes.min.css";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { SideChat } from "./components/SideChat";
 import type { ChatMessage } from "./components/ChatMessages";
 import {
@@ -13,26 +9,9 @@ import {
   landingPresets,
   type LandingPresetId,
 } from "./landing-presets";
-
-// Funkcja pomocnicza do wyciągnięcia body content i CSS z pełnego HTML
-function extractBodyAndStyles(fullHtml: string): { body: string; css: string } {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(fullHtml, "text/html");
-
-  const bodyContent = doc.body.innerHTML;
-  const styleTags = Array.from(doc.querySelectorAll("style"));
-  const css = styleTags.map((tag) => tag.textContent || "").join("\n");
-
-  // Dodaj style tag do body content jeśli są style
-  const bodyWithStyles = css
-    ? `<style>${css}</style>${bodyContent}`
-    : bodyContent;
-
-  return { body: bodyWithStyles, css };
-}
+import { VisualEditor } from "./components/VisualEditor";
 
 export default function Home() {
-  const editorRef = useRef<GrapesEditor | null>(null);
   const [activeVariant, setActiveVariant] = useState<LandingPresetId>(
     DEFAULT_LANDING_PRESET
   );
@@ -49,31 +28,6 @@ export default function Home() {
       assistant: true,
     },
   ]);
-
-  const loadPresetToEditor = useCallback(
-    (variant: LandingPresetId, editor: GrapesEditor) => {
-      const fullHtml = landingPresets[variant].html.trim();
-      const { body } = extractBodyAndStyles(fullHtml);
-
-      editor.setComponents(body);
-    },
-    []
-  );
-
-  const handleEditorReady = useCallback(
-    (editor: GrapesEditor) => {
-      editorRef.current = editor;
-      loadPresetToEditor(activeVariant, editor);
-    },
-    [loadPresetToEditor, activeVariant]
-  );
-
-  // Aktualizuj edytor gdy zmienia się wariant
-  useEffect(() => {
-    if (editorRef.current) {
-      loadPresetToEditor(activeVariant, editorRef.current);
-    }
-  }, [activeVariant, loadPresetToEditor]);
 
   const handleSuggestionApply = useCallback((variant: LandingPresetId) => {
     setActiveVariant(variant);
@@ -142,40 +96,7 @@ export default function Home() {
           onSendMessage={handleSendMessage}
         />
 
-        <section className="flex flex-1 min-h-0 w-full">
-          <Editor
-            grapesjs={grapesjs}
-            onEditor={(editor) => handleEditorReady(editor)}
-            options={{
-              height: "100%",
-              width: "100%",
-              storageManager: false,
-              canvas: {
-                styles: [],
-              },
-              deviceManager: {
-                devices: [
-                  {
-                    name: "Desktop",
-                    width: "",
-                  },
-                  {
-                    name: "Tablet",
-                    width: "768px",
-                    widthMedia: "992px",
-                  },
-                  {
-                    name: "Mobile",
-                    width: "320px",
-                    widthMedia: "768px",
-                  },
-                ],
-              },
-            }}
-            className="gjs-editor w-full h-full"
-            style={{ height: "100%", width: "100%" }}
-          />
-        </section>
+        <VisualEditor activeVariant={activeVariant} />
       </main>
     </div>
   );
