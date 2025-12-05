@@ -343,6 +343,59 @@ export const ebookGeilsdaPreset = {
             transform: translateY(-2px);
             box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
           }
+          .ebook-header {
+            padding: 20px 32px;
+            background: #0f172a;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+          }
+          .ebook-header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+          .ebook-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            background: linear-gradient(135deg, #ffffff 0%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+          }
+          .ebook-nav {
+            display: flex;
+            gap: 32px;
+          }
+          .ebook-nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+          }
+          .ebook-nav a:hover {
+            color: #ffffff;
+          }
+          .ebook-footer {
+            background: #0f172a;
+            padding: 60px 32px 30px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+          }
+          .ebook-footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+          }
+          .ebook-footer p {
+            color: #64748b;
+            font-size: 14px;
+          }
           @media (max-width: 968px) {
             .ebook-product-container {
               grid-template-columns: 1fr;
@@ -361,6 +414,16 @@ export const ebookGeilsdaPreset = {
         </style>
       </head>
       <body>
+        <header class="ebook-header">
+          <div class="ebook-header-container">
+            <a href="#" class="ebook-logo">Geilsda Invest</a>
+            <nav class="ebook-nav">
+              <a href="#szczegoly">Co w środku</a>
+              <a href="#opinie">Opinie</a>
+              <a href="#kup">Kup Teraz</a>
+            </nav>
+          </div>
+        </header>
         <section class="ebook-hero">
           <div class="ebook-hero-content">
             <div class="ebook-hero-badge">📚 Ebook Premium</div>
@@ -505,6 +568,11 @@ export const ebookGeilsdaPreset = {
           </p>
           <a href="#">Kup Teraz za 97 zł</a>
         </section>
+        <footer class="ebook-footer">
+          <div class="ebook-footer-container">
+            <p>&copy; 2024 Geilsda Invest. Wszelkie prawa zastrzeżone.</p>
+          </div>
+        </footer>
       </body>
     </html>
   `,

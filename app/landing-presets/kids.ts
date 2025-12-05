@@ -244,6 +244,47 @@ export const kidsPreset = {
             transform: translateY(-3px);
             box-shadow: 0 6px 20px rgba(249, 115, 22, 0.5);
           }
+          .kids-header {
+            padding: 16px 32px;
+            background: #ffffff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+          }
+          .kids-header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+          .kids-logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f97316;
+            text-decoration: none;
+            font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+          }
+          .kids-nav {
+            display: flex;
+            gap: 24px;
+          }
+          .kids-nav a {
+            color: #4b5563;
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+          }
+          .kids-nav a:hover {
+            color: #f97316;
+          }
+          .kids-footer {
+             background: #ffffff;
+             padding: 40px 32px;
+             text-align: center;
+             margin-top: 0;
+          }
           @media (max-width: 768px) {
             .kids-hero h1 {
               font-size: 42px;
@@ -258,6 +299,16 @@ export const kidsPreset = {
         </style>
       </head>
       <body>
+        <header class="kids-header">
+          <div class="kids-header-container">
+             <a href="#" class="kids-logo">KidsJoy</a>
+             <nav class="kids-nav">
+               <a href="#">Zabawki</a>
+               <a href="#">Ubranka</a>
+               <a href="#">Promocje</a>
+             </nav>
+          </div>
+        </header>
         <section class="kids-hero">
           <div class="kids-hero-content">
             <h1>🎉 Świat Pełen Kolorów! 🎉</h1>
@@ -350,6 +401,9 @@ export const kidsPreset = {
           </p>
           <a href="#">Zapisz się Teraz</a>
         </section>
+        <footer class="kids-footer">
+           <p>&copy; 2024 KidsJoy. Wszystkie prawa zastrzeżone. 🎈</p>
+        </footer>
       </body>
     </html>
   `,

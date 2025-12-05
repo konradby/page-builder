@@ -7,317 +7,427 @@ export const fashionPreset = {
         <meta charset="utf-8" />
         <title>Fashion Collection</title>
         <style>
+          @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Lato:wght@300;400;700&display=swap');
+
           body {
             margin: 0;
-            background: #0a0a0a;
-            color: #f5f5f5;
-            font-family: 'Playfair Display', 'Georgia', serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+          }
+          h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            font-weight: 400;
+            margin-top: 0;
           }
           .fashion-topbar {
-            background: #0a0a0a;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 24px 32px;
+            background: #ffffff;
+            border-bottom: 1px solid #f0f0f0;
+            padding: 20px 40px;
             position: sticky;
             top: 0;
             z-index: 100;
           }
           .fashion-topbar-container {
-            max-width: 1400px;
+            max-width: 1600px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
           }
           .fashion-logo {
-            font-size: 28px;
-            font-weight: 300;
-            color: #f5f5f5;
-            letter-spacing: 4px;
+            font-size: 24px;
+            font-family: 'Cinzel', serif;
+            color: #000000;
+            letter-spacing: 2px;
             text-decoration: none;
             text-transform: uppercase;
+            font-weight: 600;
           }
           .fashion-nav {
             display: flex;
-            gap: 48px;
-            align-items: center;
+            gap: 32px;
           }
           .fashion-nav a {
-            color: #d4d4d4;
+            color: #333333;
             text-decoration: none;
             font-size: 13px;
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             text-transform: uppercase;
             transition: color 0.3s;
-            font-weight: 300;
+            font-weight: 400;
           }
           .fashion-nav a:hover {
-            color: #f5f5f5;
+            color: #8c7b6e;
+          }
+          .fashion-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 18px;
+            color: #333;
           }
           .fashion-hero {
-            padding: 120px 32px;
+            padding: 0;
             text-align: center;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
             position: relative;
+            height: 80vh;
+            min-height: 600px;
+            background-color: #f9f7f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             overflow: hidden;
           }
-          .fashion-hero::before {
-            content: '';
+          /* Symulacja zdjęcia w tle dla hero */
+          .fashion-hero-bg {
             position: absolute;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 30% 50%, rgba(255, 182, 193, 0.1) 0%, transparent 50%);
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, #fdfbf9 50%, #f2efeb 50%);
+            z-index: 0;
           }
           .fashion-hero-content {
             position: relative;
             z-index: 1;
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
           }
           .fashion-hero h1 {
-            font-size: 72px;
+            font-size: 48px;
             margin: 0 0 24px;
-            letter-spacing: 4px;
-            font-weight: 300;
+            letter-spacing: 2px;
+            color: #1a1a1a;
             text-transform: uppercase;
           }
           .fashion-hero p {
-            font-size: 20px;
-            max-width: 600px;
-            margin: 0 auto 40px;
-            color: #d4d4d4;
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto 32px;
+            color: #555;
             font-style: italic;
-            letter-spacing: 1px;
           }
           .fashion-hero-cta {
             display: flex;
             justify-content: center;
             gap: 16px;
-            flex-wrap: wrap;
           }
           .fashion-hero-cta a {
-            padding: 16px 40px;
-            border-radius: 0;
+            padding: 14px 36px;
             text-decoration: none;
-            font-weight: 500;
-            letter-spacing: 2px;
+            font-size: 13px;
             text-transform: uppercase;
-            font-size: 14px;
+            letter-spacing: 2px;
             transition: all 0.3s;
+            border: 1px solid #1a1a1a;
           }
           .fashion-hero-cta a.fashion-primary {
-            background: #f5f5f5;
-            color: #0a0a0a;
-            border: 2px solid #f5f5f5;
+            background: #1a1a1a;
+            color: #ffffff;
           }
           .fashion-hero-cta a.fashion-primary:hover {
-            background: transparent;
-            color: #f5f5f5;
+            background: #333;
+            border-color: #333;
           }
           .fashion-hero-cta a.fashion-secondary {
-            border: 2px solid #f5f5f5;
-            color: #f5f5f5;
             background: transparent;
+            color: #1a1a1a;
           }
           .fashion-hero-cta a.fashion-secondary:hover {
+            background: #1a1a1a;
+            color: #fff;
+          }
+          .fashion-categories {
+            padding: 80px 40px;
+            background: #ffffff;
+          }
+          .fashion-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 1600px;
+            margin: 0 auto;
+          }
+          .fashion-category-card {
+            position: relative;
+            height: 500px;
             background: #f5f5f5;
-            color: #0a0a0a;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            text-decoration: none;
+            overflow: hidden;
+            transition: all 0.5s ease;
           }
-          .fashion-collection {
-            padding: 80px 32px;
-            background: #0a0a0a;
+          .fashion-category-card:hover .fashion-category-img {
+            transform: scale(1.05);
           }
-          .fashion-collection-header {
+          .fashion-category-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.8s ease;
+            /* Placeholder colors for images */
+            background-color: #e8e4e1;
+          }
+          .fashion-category-overlay {
+            position: relative;
+            z-index: 1;
+            background: #ffffff;
+            padding: 15px 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            min-width: 150px;
+            transition: all 0.3s;
+          }
+          .fashion-category-card:hover .fashion-category-overlay {
+            background: #1a1a1a;
+          }
+          .fashion-category-overlay h3 {
+            margin: 0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #1a1a1a;
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+          }
+          .fashion-category-card:hover .fashion-category-overlay h3 {
+            color: #ffffff;
+          }
+          .fashion-new-arrivals {
+            padding: 80px 40px;
+            background: #ffffff;
+          }
+          .fashion-section-title {
             text-align: center;
             margin-bottom: 60px;
           }
-          .fashion-collection-header h2 {
-            font-size: 48px;
-            margin: 0 0 16px;
-            letter-spacing: 3px;
-            font-weight: 300;
+          .fashion-section-title h2 {
+            font-size: 32px;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
             text-transform: uppercase;
           }
-          .fashion-collection-header p {
-            font-size: 18px;
-            color: #a3a3a3;
+          .fashion-section-title p {
+            color: #888;
             font-style: italic;
-            letter-spacing: 1px;
           }
-          .fashion-collection-grid {
+          .fashion-products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 32px;
-            max-width: 1400px;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px 20px;
+            max-width: 1600px;
             margin: 0 auto;
           }
-          .fashion-collection-item {
+          .fashion-product-card {
+            background: #ffffff;
+            transition: all 0.3s;
+            cursor: pointer;
+          }
+          .fashion-product-image-wrapper {
             position: relative;
             overflow: hidden;
-            background: #1a1a1a;
             aspect-ratio: 3/4;
-            cursor: pointer;
-            transition: transform 0.3s;
+            margin-bottom: 16px;
+            background-color: #f9f9f9;
           }
-          .fashion-collection-item:hover {
-            transform: translateY(-8px);
-          }
-          .fashion-collection-item-image {
+          .fashion-product-image {
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            object-fit: cover;
+            transition: transform 0.5s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 48px;
-            color: #404040;
+            font-size: 40px;
+            color: #ddd;
           }
-          .fashion-collection-item-overlay {
+          .fashion-product-card:hover .fashion-product-image {
+            transform: scale(1.03);
+          }
+          .fashion-product-tags {
             position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 0%, transparent 100%);
-            padding: 24px;
-            transform: translateY(100%);
-            transition: transform 0.3s;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
           }
-          .fashion-collection-item:hover .fashion-collection-item-overlay {
-            transform: translateY(0);
-          }
-          .fashion-collection-item h3 {
-            font-size: 20px;
-            margin: 0 0 8px;
-            letter-spacing: 1px;
+          .fashion-tag {
+            padding: 4px 8px;
+            font-size: 10px;
             text-transform: uppercase;
+            letter-spacing: 1px;
+            background: #ffffff;
+            color: #1a1a1a;
           }
-          .fashion-collection-item p {
-            font-size: 16px;
-            color: #a3a3a3;
-            margin: 0;
-          }
-          .fashion-features {
-            padding: 80px 32px;
+          .fashion-tag.new {
             background: #1a1a1a;
+            color: #ffffff;
           }
-          .fashion-features-grid {
+          .fashion-product-info {
+            text-align: left;
+          }
+          .fashion-product-name {
+            font-size: 14px;
+            font-weight: 400;
+            margin: 0 0 6px;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+          .fashion-product-price {
+            font-size: 14px;
+            color: #555;
+            font-family: 'Lato', sans-serif;
+          }
+          .fashion-about-section {
+            padding: 100px 40px;
+            background: #f9f7f5;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 48px;
-            max-width: 1200px;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1600px;
             margin: 0 auto;
           }
-          .fashion-feature-item {
-            text-align: center;
-          }
-          .fashion-feature-icon {
-            font-size: 48px;
+          .fashion-about-content h2 {
+            font-size: 36px;
             margin-bottom: 24px;
-            color: #f5f5f5;
-          }
-          .fashion-feature-item h3 {
-            font-size: 20px;
-            margin: 0 0 12px;
-            letter-spacing: 1px;
             text-transform: uppercase;
-            font-weight: 400;
+            letter-spacing: 2px;
           }
-          .fashion-feature-item p {
+          .fashion-about-content p {
             font-size: 16px;
-            color: #a3a3a3;
-            line-height: 1.6;
-            margin: 0;
+            color: #555;
+            margin-bottom: 32px;
+            max-width: 500px;
           }
-          .fashion-cta-section {
-            padding: 100px 32px;
+          .fashion-about-image {
+            height: 500px;
+            background: #e8e4e1;
+            width: 100%;
+          }
+          .fashion-newsletter {
+            padding: 80px 20px;
             text-align: center;
-            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            background: #1a1a1a;
+            color: #ffffff;
           }
-          .fashion-cta-section h2 {
-            font-size: 56px;
-            margin: 0 0 24px;
-            letter-spacing: 3px;
-            font-weight: 300;
-            text-transform: uppercase;
-          }
-          .fashion-cta-section p {
-            font-size: 20px;
-            color: #a3a3a3;
-            max-width: 600px;
-            margin: 0 auto 40px;
-            font-style: italic;
-          }
-          .fashion-cta-section a {
-            display: inline-block;
-            padding: 18px 48px;
-            background: #f5f5f5;
-            color: #0a0a0a;
-            text-decoration: none;
-            font-weight: 500;
+          .fashion-newsletter h2 {
+            font-size: 28px;
+            margin-bottom: 16px;
             letter-spacing: 2px;
             text-transform: uppercase;
-            font-size: 14px;
-            border: 2px solid #f5f5f5;
-            transition: all 0.3s;
+            color: #ffffff;
           }
-          .fashion-cta-section a:hover {
+          .fashion-newsletter p {
+            color: #ccc;
+            margin-bottom: 32px;
+            font-size: 14px;
+          }
+          .fashion-newsletter-form {
+            display: flex;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+            border-bottom: 1px solid #555;
+          }
+          .fashion-newsletter-input {
+            flex: 1;
             background: transparent;
-            color: #f5f5f5;
+            border: none;
+            padding: 12px 0;
+            color: #ffffff;
+            font-family: 'Lato', sans-serif;
+            outline: none;
+          }
+          .fashion-newsletter-input::placeholder {
+            color: #666;
+          }
+          .fashion-newsletter-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 0 20px;
           }
           .fashion-footer {
-            background: #0a0a0a;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 80px 32px 40px;
-          }
-          .fashion-footer-container {
-            max-width: 1400px;
-            margin: 0 auto;
+            background: #ffffff;
+            padding: 80px 40px 40px;
+            border-top: 1px solid #f0f0f0;
           }
           .fashion-footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 60px;
-            margin-bottom: 60px;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1600px;
+            margin: 0 auto 60px;
           }
-          .fashion-footer-section h3 {
-            font-size: 16px;
-            margin: 0 0 24px;
-            color: #f5f5f5;
-            font-weight: 300;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-          }
-          .fashion-footer-section p,
-          .fashion-footer-section a {
+          .fashion-footer-col h4 {
             font-size: 14px;
-            color: #8a8a8a;
-            line-height: 1.8;
-            text-decoration: none;
-            display: block;
-            margin-bottom: 12px;
-            font-weight: 300;
+            text-transform: uppercase;
             letter-spacing: 1px;
+            margin-bottom: 24px;
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
           }
-          .fashion-footer-section a:hover {
-            color: #f5f5f5;
+          .fashion-footer-links a {
+            display: block;
+            color: #666;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 13px;
+            transition: color 0.3s;
+          }
+          .fashion-footer-links a:hover {
+            color: #000;
           }
           .fashion-footer-bottom {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 40px;
             text-align: center;
-            font-size: 13px;
-            color: #6a6a6a;
-            font-weight: 300;
-            letter-spacing: 1px;
+            padding-top: 40px;
+            border-top: 1px solid #f0f0f0;
+            color: #999;
+            font-size: 12px;
+          }
+          @media (max-width: 1024px) {
+            .fashion-categories-grid {
+              grid-template-columns: repeat(2, 1fr);
+            }
+            .fashion-about-section {
+              grid-template-columns: 1fr;
+              padding: 60px 20px;
+            }
           }
           @media (max-width: 768px) {
+            .fashion-topbar {
+              padding: 15px 20px;
+            }
+            .fashion-nav {
+              display: none; /* Mobile menu would be needed */
+            }
             .fashion-hero h1 {
-              font-size: 48px;
+              font-size: 32px;
             }
-            .fashion-collection-header h2 {
-              font-size: 36px;
+            .fashion-categories-grid {
+              grid-template-columns: 1fr;
             }
-            .fashion-cta-section h2 {
-              font-size: 40px;
+            .fashion-footer-grid {
+              grid-template-columns: 1fr;
+              gap: 30px;
             }
           }
         </style>
@@ -325,135 +435,176 @@ export const fashionPreset = {
       <body>
         <header class="fashion-topbar">
           <div class="fashion-topbar-container">
-            <a href="#" class="fashion-logo">Fashion</a>
+            <a href="#" class="fashion-logo">LUMIÈRE</a>
             <nav class="fashion-nav">
-              <a href="#">Kolekcje</a>
-              <a href="#">O nas</a>
-              <a href="#">Kontakt</a>
-              <a href="#">Koszyk</a>
+              <a href="#">Nowości</a>
+              <a href="#">Kolekcja</a>
+              <a href="#">Buty</a>
+              <a href="#">Akcesoria</a>
+              <a href="#">Sale</a>
             </nav>
+            <div class="fashion-icons">
+              <span>PL / EN</span>
+              <span>Konto</span>
+              <span>Koszyk (0)</span>
+            </div>
           </div>
         </header>
 
         <section class="fashion-hero">
+          <div class="fashion-hero-bg"></div>
           <div class="fashion-hero-content">
-            <p style="letter-spacing: 0.4em; text-transform: uppercase; font-size: 12px; color: #a3a3a3; margin-bottom: 16px;">
-              Nowa Kolekcja
-            </p>
-            <h1>Elegancja w każdym detalu</h1>
+            <h1>Nowa Kolekcja Jesień/Zima</h1>
             <p>
-              Odkryj naszą najnowszą kolekcję, gdzie klasyka spotyka się z nowoczesnością. 
-              Stwórz swój unikalny styl z naszymi ekskluzywnymi projektami.
+              Odkryj ponadczasową elegancję i najwyższą jakość materiałów.
+              Stworzone dla kobiet ceniących klasykę w nowoczesnym wydaniu.
             </p>
             <div class="fashion-hero-cta">
-              <a href="#" class="fashion-primary">Przeglądaj kolekcję</a>
-              <a href="#" class="fashion-secondary">O nas</a>
+              <a href="#" class="fashion-primary">Zobacz Kolekcję</a>
+              <a href="#" class="fashion-secondary">O Nas</a>
             </div>
           </div>
         </section>
 
-        <section class="fashion-collection">
-          <div class="fashion-collection-header">
-            <h2>Nasze Kolekcje</h2>
-            <p>Wybierz styl, który najlepiej Cię definiuje</p>
+        <section class="fashion-categories">
+          <div class="fashion-categories-grid">
+            <a href="#" class="fashion-category-card">
+              <div class="fashion-category-img" style="background-color: #e6dcd3;"></div>
+              <div class="fashion-category-overlay">
+                <h3>Swetry</h3>
+              </div>
+            </a>
+            <a href="#" class="fashion-category-card">
+              <div class="fashion-category-img" style="background-color: #d9d0c7;"></div>
+              <div class="fashion-category-overlay">
+                <h3>Płaszcze</h3>
+              </div>
+            </a>
+            <a href="#" class="fashion-category-card">
+              <div class="fashion-category-img" style="background-color: #cec2b8;"></div>
+              <div class="fashion-category-overlay">
+                <h3>Sukienki</h3>
+              </div>
+            </a>
           </div>
-          <div class="fashion-collection-grid">
-            <article class="fashion-collection-item">
-              <div class="fashion-collection-item-image">👗</div>
-              <div class="fashion-collection-item-overlay">
-                <h3>Kolekcja Wiosenna</h3>
-                <p>Świeże kolory i lekkie materiały</p>
+        </section>
+
+        <section class="fashion-new-arrivals">
+          <div class="fashion-section-title">
+            <h2>Wybrane dla Ciebie</h2>
+            <p>Najchętniej wybierane modele tego sezonu</p>
+          </div>
+          
+          <div class="fashion-products-grid">
+            <article class="fashion-product-card">
+              <div class="fashion-product-image-wrapper">
+                <div class="fashion-product-tags">
+                  <span class="fashion-tag new">New</span>
+                </div>
+                <div class="fashion-product-image">🧥</div>
+              </div>
+              <div class="fashion-product-info">
+                <h3 class="fashion-product-name">Wełniany płaszcz Camel</h3>
+                <div class="fashion-product-price">899.00 PLN</div>
               </div>
             </article>
-            <article class="fashion-collection-item">
-              <div class="fashion-collection-item-image">👔</div>
-              <div class="fashion-collection-item-overlay">
-                <h3>Elegancja Biznesowa</h3>
-                <p>Klasyczne fasony dla profesjonalistów</p>
+
+            <article class="fashion-product-card">
+              <div class="fashion-product-image-wrapper">
+                <div class="fashion-product-image">🧶</div>
+              </div>
+              <div class="fashion-product-info">
+                <h3 class="fashion-product-name">Sweter Kaszmirowy Beige</h3>
+                <div class="fashion-product-price">459.00 PLN</div>
               </div>
             </article>
-            <article class="fashion-collection-item">
-              <div class="fashion-collection-item-image">👠</div>
-              <div class="fashion-collection-item-overlay">
-                <h3>Akcesoria Premium</h3>
-                <p>Dopełnij swój look wyjątkowymi dodatkami</p>
+
+            <article class="fashion-product-card">
+              <div class="fashion-product-image-wrapper">
+                <div class="fashion-product-tags">
+                  <span class="fashion-tag">Bestseller</span>
+                </div>
+                <div class="fashion-product-image">👗</div>
+              </div>
+              <div class="fashion-product-info">
+                <h3 class="fashion-product-name">Sukienka Jedwabna Midi</h3>
+                <div class="fashion-product-price">699.00 PLN</div>
               </div>
             </article>
-            <article class="fashion-collection-item">
-              <div class="fashion-collection-item-image">🧥</div>
-              <div class="fashion-collection-item-overlay">
-                <h3>Kolekcja Zimowa</h3>
-                <p>Ciepło i styl w jednym</p>
+
+            <article class="fashion-product-card">
+              <div class="fashion-product-image-wrapper">
+                <div class="fashion-product-image">👢</div>
+              </div>
+              <div class="fashion-product-info">
+                <h3 class="fashion-product-name">Skórzane Botki Black</h3>
+                <div class="fashion-product-price">599.00 PLN</div>
               </div>
             </article>
           </div>
         </section>
 
-        <section class="fashion-features">
-          <div class="fashion-features-grid">
-            <div class="fashion-feature-item">
-              <div class="fashion-feature-icon">✨</div>
-              <h3>Premium Quality</h3>
-              <p>Wszystkie nasze produkty są wykonane z najwyższej jakości materiałów, gwarantując trwałość i komfort.</p>
-            </div>
-            <div class="fashion-feature-item">
-              <div class="fashion-feature-icon">🌍</div>
-              <h3>Zrównoważona Moda</h3>
-              <p>Dbamy o środowisko, oferując ekologiczne rozwiązania w każdej kolekcji.</p>
-            </div>
-            <div class="fashion-feature-item">
-              <div class="fashion-feature-icon">🚚</div>
-              <h3>Darmowa Dostawa</h3>
-              <p>Bezpłatna dostawa przy zamówieniach powyżej 500 zł. Szybka realizacja w 24-48h.</p>
-            </div>
-            <div class="fashion-feature-item">
-              <div class="fashion-feature-icon">↩️</div>
-              <h3>Łatwe Zwroty</h3>
-              <p>Masz 30 dni na zwrot produktu. Proces zwrotu jest prosty i bezproblemowy.</p>
-            </div>
+        <section class="fashion-about-section">
+          <div class="fashion-about-image"></div>
+          <div class="fashion-about-content">
+            <h2>O marce LUMIÈRE</h2>
+            <p>
+              Jesteśmy polską marką odzieżową stworzoną z miłości do minimalizmu i naturalnych tkanin. 
+              Nasze kolekcje powstają w krótkich seriach, dbając o każdy detal wykończenia.
+              Wierzymy, że jakość obroni się sama, a klasyka nigdy nie wychodzi z mody.
+            </p>
+            <a href="#" style="text-decoration: underline; color: #1a1a1a; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Czytaj więcej</a>
           </div>
         </section>
 
-        <section class="fashion-cta-section">
-          <h2>Dołącz do nas</h2>
-          <p>
-            Zapisz się do naszego newslettera i otrzymaj 15% zniżki na pierwsze zamówienie. 
-            Bądź na bieżąco z najnowszymi trendami i ekskluzywnymi ofertami.
-          </p>
-          <a href="#">Zapisz się teraz</a>
+        <section class="fashion-newsletter">
+          <h2>Zostań z nami</h2>
+          <p>Zapisz się do newslettera i otrzymaj 10% zniżki na pierwsze zakupy</p>
+          <form class="fashion-newsletter-form">
+            <input type="email" class="fashion-newsletter-input" placeholder="Twój adres email">
+            <button type="submit" class="fashion-newsletter-btn">Zapisz się</button>
+          </form>
         </section>
 
         <footer class="fashion-footer">
-          <div class="fashion-footer-container">
-            <div class="fashion-footer-grid">
-              <div class="fashion-footer-section">
-                <h3>Fashion</h3>
-                <p>Elegancja w każdym detalu. Odkryj naszą ekskluzywną kolekcję ubrań i akcesoriów.</p>
+          <div class="fashion-footer-grid">
+            <div class="fashion-footer-col">
+              <a href="#" class="fashion-logo" style="font-size: 20px; display: block; margin-bottom: 20px;">LUMIÈRE</a>
+              <p style="color: #666; font-size: 13px; line-height: 1.8;">
+                Ponadczasowa elegancja w nowoczesnym wydaniu.<br>
+                Materiały najwyższej jakości.<br>
+                Made in Poland.
+              </p>
+            </div>
+            <div class="fashion-footer-col">
+              <h4>Sklep</h4>
+              <div class="fashion-footer-links">
+                <a href="#">Nowości</a>
+                <a href="#">Bestsellery</a>
+                <a href="#">Kolekcje</a>
+                <a href="#">Karty podarunkowe</a>
               </div>
-              <div class="fashion-footer-section">
-                <h3>Kolekcje</h3>
-                <a href="#">Wiosenna</a>
-                <a href="#">Biznesowa</a>
-                <a href="#">Zimowa</a>
-                <a href="#">Akcesoria</a>
-              </div>
-              <div class="fashion-footer-section">
-                <h3>Informacje</h3>
+            </div>
+            <div class="fashion-footer-col">
+              <h4>Informacje</h4>
+              <div class="fashion-footer-links">
                 <a href="#">O nas</a>
                 <a href="#">Kontakt</a>
-                <a href="#">Zwroty</a>
-                <a href="#">Dostawa</a>
-              </div>
-              <div class="fashion-footer-section">
-                <h3>Kontakt</h3>
-                <p>email@fashion.pl</p>
-                <p>+48 123 456 789</p>
-                <p>ul. Modowa 1<br>00-000 Warszawa</p>
+                <a href="#">Wysyłka i zwroty</a>
+                <a href="#">Regulamin</a>
               </div>
             </div>
-            <div class="fashion-footer-bottom">
-              <p>&copy; 2024 Fashion. Wszystkie prawa zastrzeżone.</p>
+            <div class="fashion-footer-col">
+              <h4>Kontakt</h4>
+              <div class="fashion-footer-links">
+                <a href="#">hello@lumiere.pl</a>
+                <a href="#">+48 123 456 789</a>
+                <span style="display:block; color: #666; font-size: 13px; margin-top: 10px;">Pon-Pt: 9:00 - 17:00</span>
+              </div>
             </div>
+          </div>
+          <div class="fashion-footer-bottom">
+            <p>&copy; 2024 LUMIÈRE Store. Wszelkie prawa zastrzeżone.</p>
           </div>
         </footer>
       </body>
