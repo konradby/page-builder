@@ -1,14 +1,8 @@
 import type { LandingPresetId } from "../landing-presets";
 import { ChatHeader } from "./ChatHeader";
 import { PromptInput } from "./PromptInput";
-
-type ChatMessage = {
-  id: number;
-  author: string;
-  content: string;
-  timestamp: string;
-  assistant: boolean;
-};
+import { ChatMessages, type ChatMessage } from "./ChatMessages";
+import { PoweredBy } from "./PoweredBy";
 
 type Suggestion = {
   id: LandingPresetId;
@@ -32,24 +26,7 @@ export function SideChat({
       <ChatHeader />
 
       <div className="flex flex-1 flex-col gap-4 overflow-hidden">
-        <div className="space-y-4 overflow-y-auto rounded-xl bg-gray-50 p-4">
-          {chatHistory.map((message) => (
-            <article
-              key={message.id}
-              className={`rounded-xl p-4 text-sm leading-relaxed ${
-                message.assistant
-                  ? "bg-gray-100 text-gray-800"
-                  : "bg-white text-gray-900 shadow-sm"
-              }`}
-            >
-              <div className="mb-2 flex items-center justify-between text-[11px] uppercase tracking-widest text-gray-500">
-                <span>{message.author}</span>
-                <time className="text-gray-400">{message.timestamp}</time>
-              </div>
-              <p>{message.content}</p>
-            </article>
-          ))}
-        </div>
+        <ChatMessages messages={chatHistory} />
 
         <div className="space-y-3">
           <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
@@ -76,6 +53,7 @@ export function SideChat({
           </div>
 
           <PromptInput />
+          <PoweredBy />
         </div>
       </div>
     </section>
