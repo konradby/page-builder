@@ -1,4 +1,5 @@
 import type { LandingPresetId } from "../landing-presets";
+import { ChatHeader } from "./ChatHeader";
 
 type ChatMessage = {
   id: number;
@@ -26,32 +27,23 @@ export function SideChat({
   onSuggestionSelect,
 }: SideChatProps) {
   return (
-    <section className="flex h-1/2 flex-col border-b border-white/10 bg-slate-900/70 px-6 py-6 shadow-2xl shadow-black/20 lg:h-auto lg:w-[420px] lg:border-b-0 lg:border-r">
-      <header className="mb-6 flex flex-col gap-2">
-        <p className="text-sm uppercase tracking-[0.3em] text-emerald-300/80">
-          shopable Chat
-        </p>
-        <h1 className="text-2xl font-semibold">Krótki briefing projektu</h1>
-        <p className="text-sm text-slate-400">
-          Pisz swobodnie — podpowiem kolejne kroki i zaktualizuję canvas po
-          prawej stronie.
-        </p>
-      </header>
+    <section className="flex h-1/2 flex-col border-b border-gray-200 bg-white px-6 py-6 shadow-sm lg:h-auto lg:w-[420px] lg:border-b-0 lg:border-r">
+      <ChatHeader />
 
       <div className="flex flex-1 flex-col gap-4 overflow-hidden">
-        <div className="space-y-4 overflow-y-auto rounded-2xl bg-slate-900/60 p-4 backdrop-blur">
+        <div className="space-y-4 overflow-y-auto rounded-xl bg-gray-50 p-4">
           {chatHistory.map((message) => (
             <article
               key={message.id}
-              className={`rounded-2xl p-4 text-sm leading-relaxed ${
+              className={`rounded-xl p-4 text-sm leading-relaxed ${
                 message.assistant
-                  ? "bg-emerald-500/10 text-emerald-100"
-                  : "bg-white/10 text-white"
+                  ? "bg-gray-100 text-gray-800"
+                  : "bg-white text-gray-900 shadow-sm"
               }`}
             >
-              <div className="mb-2 flex items-center justify-between text-[11px] uppercase tracking-widest text-slate-300">
+              <div className="mb-2 flex items-center justify-between text-[11px] uppercase tracking-widest text-gray-500">
                 <span>{message.author}</span>
-                <time className="text-slate-400">{message.timestamp}</time>
+                <time className="text-gray-400">{message.timestamp}</time>
               </div>
               <p>{message.content}</p>
             </article>
@@ -59,8 +51,8 @@ export function SideChat({
         </div>
 
         <div className="space-y-3">
-          <div className="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
-            <p className="text-xs uppercase tracking-[0.25em] text-slate-400">
+          <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+            <p className="text-xs uppercase tracking-[0.25em] text-gray-500">
               Podpowiedzi
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -70,10 +62,10 @@ export function SideChat({
                   type="button"
                   aria-pressed={suggestion.active}
                   onClick={() => onSuggestionSelect(suggestion.id)}
-                  className={`rounded-full border px-4 py-2 text-xs transition ${
+                  className={`rounded-full border px-4 py-2 text-xs font-medium transition-all ${
                     suggestion.active
-                      ? "border-emerald-400/80 bg-emerald-400/10 text-emerald-100"
-                      : "border-white/20 text-white hover:border-emerald-400/60 hover:text-emerald-200"
+                      ? "border-gray-400 bg-gray-200 text-gray-900 shadow-sm"
+                      : "border-gray-300 bg-white text-gray-700 hover:border-gray-400 hover:bg-gray-50 hover:shadow-sm"
                   }`}
                 >
                   {suggestion.label}
@@ -84,12 +76,12 @@ export function SideChat({
 
           <form className="flex items-center gap-3">
             <input
-              className="h-12 flex-1 rounded-2xl border border-transparent bg-white/10 px-4 text-sm text-white outline-none transition placeholder:text-slate-400 focus:border-emerald-400/70"
+              className="h-12 flex-1 rounded-xl border border-gray-300 bg-white px-4 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-gray-400 focus:shadow-sm"
               placeholder="Opowiedz o kolejnej sekcji…"
             />
             <button
               type="button"
-              className="h-12 rounded-2xl bg-emerald-400/90 px-4 text-sm font-medium text-slate-900 transition hover:bg-emerald-300"
+              className="h-12 rounded-xl bg-gray-900 px-4 text-sm font-medium text-white transition-all hover:bg-gray-800 active:scale-[0.98] shadow-sm"
             >
               Wyślij
             </button>
