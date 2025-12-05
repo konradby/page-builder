@@ -1,5 +1,6 @@
 import type { LandingPresetId } from "../landing-presets";
 import { ChatHeader } from "./ChatHeader";
+import { PromptInput } from "./PromptInput";
 
 type ChatMessage = {
   id: number;
@@ -74,18 +75,7 @@ export function SideChat({
             </div>
           </div>
 
-          <form className="flex items-center gap-3">
-            <input
-              className="h-12 flex-1 rounded-xl border border-gray-300 bg-white px-4 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-gray-400 focus:shadow-sm"
-              placeholder="Opowiedz o kolejnej sekcji…"
-            />
-            <button
-              type="button"
-              className="h-12 rounded-xl bg-gray-900 px-4 text-sm font-medium text-white transition-all hover:bg-gray-800 active:scale-[0.98] shadow-sm"
-            >
-              Wyślij
-            </button>
-          </form>
+          <PromptInput />
         </div>
       </div>
     </section>
