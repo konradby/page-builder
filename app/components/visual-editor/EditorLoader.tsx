@@ -1,6 +1,6 @@
 export function EditorLoader() {
   return (
-    <div className="absolute inset-0 z-[9999] flex items-center justify-center bg-white/10 backdrop-blur-[2px] transition-all duration-500">
+    <div className="absolute inset-0 z-9999 flex items-center justify-center bg-white/10 backdrop-blur-[2px] transition-all duration-500">
       {/* Center loader */}
       <div className="relative z-10 bg-white/95 backdrop-blur-sm px-8 py-6 rounded-2xl shadow-2xl border border-white/60">
         <div className="flex items-center gap-4">

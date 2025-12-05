@@ -1,15 +1,15 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { SideChat } from "./components/SideChat";
-import type { ChatMessage } from "./components/ChatMessages";
+import { SideChat } from "./components/side-chat/SideChat";
+import type { ChatMessage } from "./components/side-chat/ChatMessages";
 import {
   DEFAULT_LANDING_PRESET,
   LANDING_PRESET_ORDER,
   landingPresets,
   type LandingPresetId,
 } from "./landing-presets";
-import { VisualEditor } from "./components/VisualEditor";
+import { VisualEditor } from "./components/visual-editor/VisualEditor";
 
 export default function Home() {
   const [activeVariant, setActiveVariant] = useState<LandingPresetId>(

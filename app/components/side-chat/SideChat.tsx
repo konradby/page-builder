@@ -1,4 +1,4 @@
-import type { LandingPresetId } from "../landing-presets";
+import type { LandingPresetId } from "../../landing-presets";
 import { ChatHeader } from "./ChatHeader";
 import { PromptInput } from "./PromptInput";
 import { ChatMessages, type ChatMessage } from "./ChatMessages";

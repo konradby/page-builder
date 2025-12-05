@@ -3,7 +3,7 @@ import grapesjs from "grapesjs";
 import type { Editor as GrapesEditor } from "grapesjs";
 import "grapesjs/dist/css/grapes.min.css";
 import { useCallback, useEffect, useRef } from "react";
-import { landingPresets, type LandingPresetId } from "../landing-presets";
+import { landingPresets, type LandingPresetId } from "../../landing-presets";
 
 // Funkcja pomocnicza do wyciągnięcia body content i CSS z pełnego HTML
 function extractBodyAndStyles(fullHtml: string): { body: string; css: string } {
