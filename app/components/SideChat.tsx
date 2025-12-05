@@ -24,8 +24,10 @@ export function SideChat({
   onSendMessage,
 }: SideChatProps) {
   return (
-    <section className="flex h-full lg:h-dvh flex-col border-b border-gray-200 bg-white px-6 py-6 shadow-sm lg:w-[420px] lg:border-b-0 lg:border-r">
-      <ChatHeader />
+    <section className="flex h-screen flex-col border-b border-gray-200 bg-white px-6 py-6 shadow-sm lg:w-[420px] lg:border-b-0 lg:border-r">
+      <div className="shrink-0 pb-4">
+        <ChatHeader />
+      </div>
 
       <div className="flex flex-1 flex-col gap-4 overflow-hidden min-h-0">
         <div className="flex-1 overflow-y-auto rounded-xl bg-gray-50">

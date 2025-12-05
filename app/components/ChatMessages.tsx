@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Spinner } from "./Spinner";
 
 export type ChatMessage = {
@@ -14,6 +15,12 @@ type ChatMessagesProps = {
 };
 
 export function ChatMessages({ messages }: ChatMessagesProps) {
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
   return (
     <div className="space-y-4 p-4">
       {messages.map((message) => (
@@ -35,6 +42,7 @@ export function ChatMessages({ messages }: ChatMessagesProps) {
           </div>
         </article>
       ))}
+      <div ref={bottomRef} />
     </div>
   );
 }
