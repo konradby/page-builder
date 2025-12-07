@@ -106,7 +106,12 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const { message, currentHtml, conversationHistory = [] } = body;
+    const {
+      message,
+      currentHtml,
+      contextType = "full",
+      conversationHistory = [],
+    } = body;
 
     console.log(
       `[${requestId}] Message: "${message.substring(0, 100)}${
@@ -114,6 +119,7 @@ export async function POST(request: NextRequest) {
       }"`
     );
     console.log(`[${requestId}] Has current HTML: ${!!currentHtml}`);
+    console.log(`[${requestId}] Context type: ${contextType}`);
     console.log(
       `[${requestId}] Conversation history length: ${conversationHistory.length}`
     );
@@ -127,18 +133,37 @@ export async function POST(request: NextRequest) {
     }
 
     // Buduj kontekst z obecnym HTML
-    // Jeśli jest HTML, to użytkownik prawdopodobnie chce modyfikację - wymagamy HTML w odpowiedzi
-    const userMessageWithContext = currentHtml
-      ? `Poniżej znajduje się obecny HTML strony, który MUSISZ zmodyfikować zgodnie z prośbą użytkownika. ZACHOWAJ całą strukturę i elementy, które użytkownik nie prosi o zmianę. Zwróć PEŁNY zmodyfikowany HTML w odpowiedzi JSON.
+    const isElementContext = contextType === "element";
+    const contextLabel = isElementContext
+      ? "wybranego elementu"
+      : "całej strony";
 
-Obecny HTML strony:
+    const userMessageWithContext = currentHtml
+      ? `Poniżej znajduje się HTML ${
+          isElementContext ? "wybranego elementu" : "strony"
+        }, który MUSISZ zmodyfikować zgodnie z prośbą użytkownika.
+
+${
+  isElementContext
+    ? "UWAGA: To jest tylko fragment strony (wybrany element). Zmodyfikuj TYLKO ten element zgodnie z prośbą użytkownika. Zwróć w polu 'html' TYLKO zmodyfikowany element (bez całej struktury strony)."
+    : "ZACHOWAJ całą strukturę i elementy, które użytkownik nie prosi o zmianę. Zwróć PEŁNY zmodyfikowany HTML strony w odpowiedzi JSON."
+}
+
+HTML ${isElementContext ? "elementu" : "strony"}:
 \`\`\`html
 ${currentHtml}
 \`\`\`
 
 Prośba użytkownika: ${message}
 
-WAŻNE: Zwróć pełny HTML z wprowadzonymi zmianami. Nie odpowiadaj tylko tekstem - ZAWSZE zwróć HTML!`
+WAŻNE: 
+${
+  isElementContext
+    ? "- Zwróć w polu 'html' TYLKO zmodyfikowany element (bez tagów <style> na początku, chyba że są to style specyficzne dla tego elementu)"
+    : "- Zwróć pełny HTML strony z wprowadzonymi zmianami"
+}
+- Nie odpowiadaj tylko tekstem - ZAWSZE zwróć HTML!
+- Pole 'message' powinno opisywać co zostało zmienione w języku naturalnym.`
       : `Użytkownik prosi o: ${message}
 
 WAŻNE: Jeśli to prośba o stworzenie lub zmianę strony, ZAWSZE zwróć pełny HTML w odpowiedzi JSON.`;

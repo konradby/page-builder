@@ -1,8 +1,9 @@
 import type { LandingPresetId } from "../../landing-presets";
 import { ChatHeader } from "./ChatHeader";
-import { PromptInput } from "./PromptInput";
-import { ChatMessages, type ChatMessage } from "./ChatMessages";
+import { ChatMessages } from "./ChatMessages";
 import { PoweredBy } from "./PoweredBy";
+import { PromptInput } from "./PromptInput";
+import { useBuilderContext } from "../../contexts/BuilderContext";
 
 type Suggestion = {
   id: LandingPresetId;
@@ -11,18 +12,13 @@ type Suggestion = {
 };
 
 type SideChatProps = {
-  chatHistory: ChatMessage[];
   suggestions: Suggestion[];
   onSuggestionSelect: (id: LandingPresetId) => void;
-  onSendMessage: (message: string) => void;
 };
 
-export function SideChat({
-  chatHistory,
-  suggestions,
-  onSuggestionSelect,
-  onSendMessage,
-}: SideChatProps) {
+export function SideChat({ suggestions, onSuggestionSelect }: SideChatProps) {
+  const { messages, sendMessage } = useBuilderContext();
+
   return (
     <section className="flex h-screen flex-col border-b border-gray-200 bg-white px-6 py-6 shadow-sm lg:w-[420px] lg:border-b-0 lg:border-r">
       <div className="shrink-0 pb-4">
@@ -31,7 +27,7 @@ export function SideChat({
 
       <div className="flex flex-1 flex-col gap-4 overflow-hidden min-h-0">
         <div className="flex-1 overflow-y-auto rounded-xl bg-gray-50">
-          <ChatMessages messages={chatHistory} />
+          <ChatMessages messages={messages} />
         </div>
 
         <div className="space-y-3 shrink-0">
@@ -58,7 +54,7 @@ export function SideChat({
             </div>
           </div>
 
-          <PromptInput onSend={onSendMessage} />
+          <PromptInput onSend={sendMessage} />
           <PoweredBy />
         </div>
       </div>

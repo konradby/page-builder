@@ -4,9 +4,10 @@ import type { Editor } from "grapesjs";
 
 type UseAIChatProps = {
   getEditor: () => Editor | null;
+  selectedElement?: any;
 };
 
-export function useAIChat({ getEditor }: UseAIChatProps) {
+export function useAIChat({ getEditor, selectedElement }: UseAIChatProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 1,
@@ -59,9 +60,46 @@ export function useAIChat({ getEditor }: UseAIChatProps) {
 
       try {
         const editor = getEditor();
-        const currentHtml = editor
-          ? editor.getHtml() + `<style>${editor.getCss()}</style>`
-          : "";
+        let currentHtml = "";
+        let contextType: "element" | "full" = "full";
+
+        if (editor) {
+          if (selectedElement) {
+            // Wyciągnij HTML tylko wybranego elementu
+            try {
+              // Użyj metody GrapesJS do wyciągnięcia HTML elementu
+              const elementHtml = selectedElement.toHTML();
+
+              // Pobierz style z edytora (mogą być potrzebne dla elementu)
+              const allCss = editor.getCss();
+
+              // Utwórz HTML z elementem i stylami
+              currentHtml = allCss
+                ? `<style>${allCss}</style>${elementHtml}`
+                : elementHtml;
+              contextType = "element";
+
+              console.log(
+                "Extracted element HTML for context (first 100 chars):",
+                elementHtml.substring(0, 100)
+              );
+            } catch (error) {
+              console.warn(
+                "Error extracting element HTML, falling back to full page:",
+                error
+              );
+              // Fallback do całej strony
+              currentHtml =
+                editor.getHtml() + `<style>${editor.getCss()}</style>`;
+              contextType = "full";
+            }
+          } else {
+            // Cała strona
+            currentHtml =
+              editor.getHtml() + `<style>${editor.getCss()}</style>`;
+            contextType = "full";
+          }
+        }
 
         const response = await fetch("/api/ai/chat", {
           method: "POST",
@@ -69,6 +107,7 @@ export function useAIChat({ getEditor }: UseAIChatProps) {
           body: JSON.stringify({
             message: content,
             currentHtml,
+            contextType,
             conversationHistory: messages.map((m) => ({
               role: m.assistant ? "assistant" : "user",
               content: m.content,
@@ -110,9 +149,66 @@ export function useAIChat({ getEditor }: UseAIChatProps) {
               );
             }
 
-            // Aplikuj HTML do edytora
-            currentEditor.setComponents(data.html);
-            console.log("HTML applied to editor successfully");
+            if (selectedElement && contextType === "element") {
+              // Jeśli modyfikujemy tylko element, zaktualizuj tylko ten element
+              try {
+                // Parsuj HTML odpowiedzi i wyciągnij tylko zawartość elementu (bez style tag)
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(data.html, "text/html");
+                const bodyContent = doc.body.innerHTML;
+
+                // Usuń style tag jeśli jest na początku
+                let elementContent = bodyContent
+                  .replace(/^<style>[\s\S]*?<\/style>/, "")
+                  .trim();
+
+                // Jeśli elementContent jest pusty, spróbuj wyciągnąć pierwszy element z body
+                if (!elementContent && doc.body.firstElementChild) {
+                  elementContent = doc.body.firstElementChild.outerHTML;
+                }
+
+                // Zaktualizuj element używając metody GrapesJS
+                // Najpierw usuń stary element i dodaj nowy
+                const parent = selectedElement.parent();
+                const index = selectedElement.index();
+
+                // Parsuj nowy element
+                const newComponent =
+                  currentEditor.Components.addComponent(elementContent);
+
+                // Zastąp stary element nowym
+                if (parent) {
+                  parent.components().remove(selectedElement);
+                  parent.components().add(newComponent, { at: index });
+                } else {
+                  // Jeśli nie ma parenta, zaktualizuj całą stronę
+                  currentEditor.setComponents(data.html);
+                }
+
+                // Zaktualizuj style jeśli są w odpowiedzi
+                const styleTag = doc.querySelector("style");
+                if (styleTag && styleTag.textContent) {
+                  // Dodaj style do edytora
+                  const currentCss = currentEditor.getCss();
+                  currentEditor.setStyle(
+                    currentCss + "\n" + styleTag.textContent
+                  );
+                }
+
+                console.log("Element HTML updated successfully");
+              } catch (error) {
+                console.error(
+                  "Error updating element, falling back to full page update:",
+                  error
+                );
+                // Fallback: zaktualizuj całą stronę
+                currentEditor.setComponents(data.html);
+              }
+            } else {
+              // Aplikuj HTML do całej strony
+              currentEditor.setComponents(data.html);
+              console.log("Full page HTML applied successfully");
+            }
           } catch (error) {
             console.error("Error applying HTML to editor:", error);
           }
@@ -165,7 +261,7 @@ export function useAIChat({ getEditor }: UseAIChatProps) {
         setIsProcessing(false);
       }
     },
-    [getEditor, messages]
+    [getEditor, messages, selectedElement]
   );
 
   return {

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useBuilderContext } from "../../contexts/BuilderContext";
 
 const SUGGESTIONS = [
   "Zmień kolorystykę na ciemną",
@@ -16,6 +17,7 @@ interface PromptInputProps {
 }
 
 export function PromptInput({ onSend }: PromptInputProps) {
+  const { selectedElement } = useBuilderContext();
   const [inputValue, setInputValue] = useState("");
   const [placeholder, setPlaceholder] = useState("");
   const [suggestionIndex, setSuggestionIndex] = useState(0);
@@ -72,20 +74,66 @@ export function PromptInput({ onSend }: PromptInputProps) {
     }
   };
 
+  // Pobierz nazwę elementu dla badge
+  const getElementLabel = () => {
+    if (!selectedElement) {
+      return "Cała strona";
+    }
+
+    try {
+      const tagName =
+        selectedElement.get?.("tagName") ||
+        selectedElement.tagName ||
+        "element";
+      const type = selectedElement.get?.("type") || selectedElement.type || "";
+      const componentName =
+        selectedElement.getName?.() || selectedElement.name || "";
+      const label =
+        selectedElement.get?.("label") || selectedElement.label || "";
+
+      if (label) {
+        return label;
+      }
+
+      if (componentName) {
+        return componentName;
+      }
+
+      if (type && type !== "default") {
+        return `${tagName}.${type}`;
+      }
+
+      return tagName || "Element";
+    } catch (error) {
+      console.error("Error getting element label:", error);
+      return "Element";
+    }
+  };
+
   return (
-    <form className="flex items-center gap-3" onSubmit={handleSubmit}>
-      <input
-        className="h-12 flex-1 rounded-xl border border-gray-300 bg-white px-4 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-gray-400 focus:shadow-sm"
-        placeholder={inputValue ? "" : placeholder}
-        value={inputValue}
-        onChange={(e) => setInputValue(e.target.value)}
-      />
-      <button
-        type="submit"
-        className="h-12 rounded-xl bg-gray-900 px-4 text-sm font-medium text-white transition-all hover:bg-gray-800 active:scale-[0.98] shadow-sm"
-      >
-        Wyślij
-      </button>
-    </form>
+    <div className="space-y-2">
+      {/* Badge kontekstu */}
+      <div className="flex items-center gap-2">
+        <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-800">
+          <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+          {getElementLabel()}
+        </span>
+      </div>
+
+      <form className="flex items-center gap-3" onSubmit={handleSubmit}>
+        <input
+          className="h-12 flex-1 rounded-xl border border-gray-300 bg-white px-4 text-sm text-gray-900 outline-none transition-all placeholder:text-gray-400 focus:border-gray-400 focus:shadow-sm"
+          placeholder={inputValue ? "" : placeholder}
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+        />
+        <button
+          type="submit"
+          className="h-12 rounded-xl bg-gray-900 px-4 text-sm font-medium text-white transition-all hover:bg-gray-800 active:scale-[0.98] shadow-sm"
+        >
+          Wyślij
+        </button>
+      </form>
+    </div>
   );
 }
