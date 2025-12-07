@@ -27,10 +27,15 @@ KIEDY ZWRACAĆ HTML:
 
 FORMAT ODPOWIEDZI - ZAWSZE JSON:
 {
-  "message": "Krótka informacja co zostało zrobione (max 50 słów)",
+  "message": "Krótka informacja co zostało zrobione w języku naturalnym, BEZ kodu HTML (max 50 słów)",
   "html": "PEŁNY HTML STRONY - ZAWSZE gdy action != 'none'",
   "action": "generate" | "modify" | "none"
 }
+
+KRYTYCZNE ZASADY:
+- Pole "message" to TYLKO tekst naturalny dla użytkownika - NIGDY nie umieszczaj tam kodu HTML
+- Pole "html" to TYLKO kod HTML - NIGDY nie umieszczaj tam tekstu naturalnego
+- Jeśli zwracasz HTML, pole "message" powinno opisywać co zostało zrobione w zwykłym języku
 
 ZASADY MODYFIKACJI HTML:
 1. ZACHOWAJ CAŁĄ STRUKTURĘ - jeśli modyfikujesz istniejący HTML, zachowaj WSZYSTKIE elementy, które użytkownik nie prosił o zmianę
@@ -47,11 +52,32 @@ ZASADY GENEROWANIA HTML:
 - Struktura kompatybilna z GrapesJS
 - Style w tagu <style> na początku HTML
 
-PRZYKŁAD PRAWIDŁOWEJ ODPOWIEDZI:
+PRZYKŁADY PRAWIDŁOWYCH ODPOWIEDZI:
+
+Przykład 1 - Modyfikacja:
 {
-  "message": "Zmieniłem kolor tła na niebieski (#3b82f6)",
+  "message": "Zmieniłem kolor tła na niebieski. Strona wygląda teraz bardziej nowocześnie.",
   "html": "<style>body { background: #3b82f6; }</style><div style=\"padding: 20px;\">...</div>",
   "action": "modify"
+}
+
+Przykład 2 - Generowanie:
+{
+  "message": "Stworzyłem nową landing page z sekcją hero, produktami i formularzem kontaktowym.",
+  "html": "<style>...</style><div>...</div>",
+  "action": "generate"
+}
+
+Przykład 3 - Pytanie:
+{
+  "message": "Na stronie użyto kolorów: niebieski (#3b82f6), biały (#ffffff) i szary (#1f2937).",
+  "action": "none"
+}
+
+NIGDY NIE RÓB TEGO:
+{
+  "message": "<div>Zmieniłem kolor</div>",  // ❌ BŁĄD - HTML w message!
+  "html": "Zmieniłem kolor tła",  // ❌ BŁĄD - tekst w html!
 }
 
 WAŻNE:
@@ -154,13 +180,33 @@ WAŻNE: Jeśli to prośba o stworzenie lub zmianę strony, ZAWSZE zwróć pełny
     });
 
     if (!response.ok) {
-      const errorData = await response.text();
+      const errorDataText = await response.text();
       console.error(
         `[${requestId}] OpenRouter API error (${response.status}):`,
-        errorData
+        errorDataText
       );
+
+      // Spróbuj wyciągnąć szczegółowy komunikat błędu z JSON
+      let errorMessage = "Błąd komunikacji z AI";
+      try {
+        const errorData = JSON.parse(errorDataText);
+        if (errorData.error?.message) {
+          errorMessage = errorData.error.message;
+        } else if (errorData.message) {
+          errorMessage = errorData.message;
+        }
+      } catch {
+        // Jeśli nie można sparsować, użyj domyślnego komunikatu
+      }
+
+      // Specjalna obsługa dla błędów związanych z limitem API
+      if (response.status === 403 && errorMessage.includes("limit")) {
+        errorMessage =
+          "Przekroczono limit użycia klucza API. Sprawdź ustawienia na https://openrouter.ai/settings/keys";
+      }
+
       return NextResponse.json(
-        { error: "Błąd komunikacji z AI" },
+        { error: errorMessage },
         { status: response.status }
       );
     }
@@ -205,12 +251,48 @@ WAŻNE: Jeśli to prośba o stworzenie lub zmianę strony, ZAWSZE zwróć pełny
         }, Has HTML: ${!!aiResponse.html}`
       );
 
+      // Walidacja i naprawa: sprawdź czy HTML nie jest w message
+      if (
+        aiResponse.message &&
+        (aiResponse.message.includes("<") || aiResponse.message.includes("</"))
+      ) {
+        console.warn(
+          `[${requestId}] WARNING: HTML detected in message field! Attempting to fix...`
+        );
+
+        // Jeśli message zawiera HTML, a html jest puste, przenieś HTML do html
+        if (!aiResponse.html && aiResponse.action !== "none") {
+          // Wyciągnij HTML z message (używamy [\s\S] zamiast flagi 's')
+          const htmlMatch = aiResponse.message.match(
+            /<[^>]+>[\s\S]*?<\/[^>]+>/
+          );
+          if (htmlMatch) {
+            aiResponse.html = htmlMatch[0];
+            // Zastąp message prostym tekstem
+            aiResponse.message = "Wprowadziłem zmiany na stronie.";
+            console.log(
+              `[${requestId}] Fixed: Moved HTML from message to html field`
+            );
+          }
+        } else {
+          // Usuń HTML z message, zostaw tylko tekst
+          aiResponse.message = aiResponse.message
+            .replace(/<[^>]+>/g, "")
+            .replace(/&lt;/g, "<")
+            .replace(/&gt;/g, ">")
+            .replace(/&amp;/g, "&")
+            .trim();
+          console.log(
+            `[${requestId}] Fixed: Removed HTML tags from message field`
+          );
+        }
+      }
+
       // Walidacja: jeśli mamy currentHtml i action != 'none', powinien być HTML
       if (currentHtml && aiResponse.action !== "none" && !aiResponse.html) {
         console.warn(
           `[${requestId}] WARNING: AI returned action "${aiResponse.action}" but no HTML! Current HTML was provided.`
         );
-        // Nie wymuszamy HTML, ale logujemy ostrzeżenie
       }
 
       // Walidacja: jeśli action != 'none', powinien być HTML
@@ -219,12 +301,45 @@ WAŻNE: Jeśli to prośba o stworzenie lub zmianę strony, ZAWSZE zwróć pełny
           `[${requestId}] WARNING: AI returned action "${aiResponse.action}" but no HTML!`
         );
       }
+
+      // Walidacja: upewnij się, że message nie zawiera HTML
+      if (
+        aiResponse.message &&
+        (aiResponse.message.includes("<") || aiResponse.message.includes("</"))
+      ) {
+        // Ostateczne czyszczenie - usuń wszystkie tagi HTML
+        aiResponse.message = aiResponse.message
+          .replace(/<[^>]*>/g, "")
+          .replace(/&lt;/g, "<")
+          .replace(/&gt;/g, ">")
+          .replace(/&amp;/g, "&")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        // Jeśli message jest puste po czyszczeniu, dodaj domyślny tekst
+        if (!aiResponse.message || aiResponse.message.length === 0) {
+          aiResponse.message =
+            aiResponse.action === "generate"
+              ? "Stworzyłem nową stronę."
+              : aiResponse.action === "modify"
+              ? "Wprowadziłem zmiany na stronie."
+              : "Gotowe.";
+        }
+
+        console.log(`[${requestId}] Cleaned message from HTML tags`);
+      }
     } catch (parseError) {
       // Jeśli AI nie zwróciło validnego JSON, traktuj jako zwykłą wiadomość
       console.warn(
         `[${requestId}] Failed to parse JSON response, treating as plain message:`,
         parseError instanceof Error ? parseError.message : String(parseError)
       );
+
+      // Sprawdź czy assistantMessage istnieje
+      if (!assistantMessage) {
+        throw new Error("Brak odpowiedzi od AI");
+      }
+
       aiResponse = {
         message: assistantMessage,
         action: "none",
@@ -240,12 +355,13 @@ WAŻNE: Jeśli to prośba o stworzenie lub zmianę strony, ZAWSZE zwróć pełny
   } catch (error) {
     const duration = Date.now() - startTime;
     console.error(`[${requestId}] AI Chat error after ${duration}ms:`, error);
+
+    let errorMessage = "Wystąpił błąd podczas przetwarzania zapytania";
     if (error instanceof Error) {
+      errorMessage = error.message || errorMessage;
       console.error(`[${requestId}] Error stack:`, error.stack);
     }
-    return NextResponse.json(
-      { error: "Wystąpił błąd podczas przetwarzania zapytania" },
-      { status: 500 }
-    );
+
+    return NextResponse.json({ error: errorMessage }, { status: 500 });
   }
 }

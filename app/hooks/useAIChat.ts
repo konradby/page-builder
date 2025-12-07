@@ -76,14 +76,48 @@ export function useAIChat({ getEditor }: UseAIChatProps) {
           }),
         });
 
+        // Sprawdź status odpowiedzi przed parsowaniem
+        if (!response.ok) {
+          let errorMessage = "Błąd komunikacji z AI";
+          try {
+            const errorData = await response.json();
+            errorMessage = errorData.error || errorMessage;
+          } catch {
+            // Jeśli nie można sparsować JSON, użyj domyślnego komunikatu
+            errorMessage = `Błąd ${response.status}: ${response.statusText}`;
+          }
+          throw new Error(errorMessage);
+        }
+
         const data = await response.json();
 
-        if (data.error) throw new Error(data.error);
+        // Sprawdź czy odpowiedź zawiera błąd
+        if (data.error) {
+          throw new Error(data.error);
+        }
 
         // Apply changes if needed
         const currentEditor = getEditor();
         if (data.action !== "none" && data.html && currentEditor) {
-          currentEditor.setComponents(data.html);
+          try {
+            // Upewnij się, że HTML nie jest w message
+            if (
+              data.message &&
+              (data.message.includes("<") || data.message.includes("</"))
+            ) {
+              console.warn(
+                "AI returned HTML in message field, but HTML should be in html field"
+              );
+            }
+
+            // Aplikuj HTML do edytora
+            currentEditor.setComponents(data.html);
+            console.log("HTML applied to editor successfully");
+          } catch (error) {
+            console.error("Error applying HTML to editor:", error);
+          }
+        } else if (data.action !== "none" && !data.html) {
+          console.warn("AI returned action but no HTML to apply");
         }
 
         // Update assistant message
@@ -100,13 +134,28 @@ export function useAIChat({ getEditor }: UseAIChatProps) {
         );
       } catch (error) {
         console.error("AI Chat Error:", error);
+
+        // Wyciągnij szczegółowy komunikat błędu
+        let errorMessage =
+          "Przepraszam, wystąpił błąd podczas komunikacji z AI.";
+        if (error instanceof Error) {
+          errorMessage = error.message || errorMessage;
+          // Jeśli to błąd związany z kluczem API, użyj bardziej pomocnego komunikatu
+          if (
+            errorMessage.includes("Brak klucza API") ||
+            errorMessage.includes("OPENROUTER_API_KEY")
+          ) {
+            errorMessage =
+              "Brak konfiguracji klucza API. Skontaktuj się z administratorem.";
+          }
+        }
+
         setMessages((prev) =>
           prev.map((msg) =>
             msg.id === loadingId
               ? {
                   ...msg,
-                  content:
-                    "Przepraszam, wystąpił błąd podczas komunikacji z AI.",
+                  content: errorMessage,
                   isLoading: false,
                 }
               : msg
