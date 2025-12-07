@@ -9,7 +9,7 @@ export default function RegulaminPage() {
   return (
     <div className="flex flex-col min-h-screen relative overflow-hidden">
       {/* Gradient Background with Noise Texture */}
-      <div className="fixed inset-0 bg-gradient-to-b from-slate-950 via-purple-950/50 to-orange-950/30 -z-10" />
+      <div className="fixed inset-0 bg-linear-to-b from-slate-950 via-purple-950/50 to-orange-950/30 -z-10" />
       <div
         className="fixed inset-0 opacity-[0.03] -z-10"
         style={{

@@ -51,7 +51,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-col min-h-screen relative overflow-hidden">
       {/* Gradient Background with Noise Texture */}
-      <div className="fixed inset-0 bg-gradient-to-b from-slate-950 via-purple-950/50 to-orange-950/30 -z-10" />
+      <div className="fixed inset-0 bg-linear-to-b from-slate-950 via-purple-950/50 to-orange-950/30 -z-10" />
       <div
         className="fixed inset-0 opacity-[0.03] -z-10"
         style={{
@@ -161,7 +161,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={handleUseTemplate}
-                  className="flex-1 py-3 bg-gradient-to-r from-cyan-600 to-purple-600 text-white text-sm font-medium rounded-xl hover:from-cyan-700 hover:to-purple-700 transition-all cursor-pointer"
+                  className="flex-1 py-3 bg-linear-to-r from-cyan-600 to-purple-600 text-white text-sm font-medium rounded-xl hover:from-cyan-700 hover:to-purple-700 transition-all cursor-pointer"
                 >
                   Wybierz szablon
                 </button>
@@ -170,7 +170,7 @@ export default function HomePage() {
           </div>
 
           {/* Features */}
-          <div className="hidden grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div className="p-6">
               <div className="text-5xl mb-4">⚡</div>
               <h3 className="text-lg font-semibold text-white mb-2">Szybko</h3>
@@ -224,7 +224,7 @@ export default function HomePage() {
               <ul className="space-y-4 mb-8">
                 <li className="flex items-start gap-3 text-gray-300">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -238,7 +238,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-3 text-gray-300">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -252,7 +252,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-3 text-gray-300">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -274,9 +274,9 @@ export default function HomePage() {
             </div>
 
             {/* PRO */}
-            <div className="bg-gradient-to-br from-cyan-600/20 to-purple-600/20 backdrop-blur-xl rounded-3xl border-2 border-cyan-500/50 p-8 hover:border-cyan-400 transition-all transform hover:scale-105 relative">
+            <div className="bg-linear-to-br from-cyan-600/20 to-purple-600/20 backdrop-blur-xl rounded-3xl border-2 border-cyan-500/50 p-8 hover:border-cyan-400 transition-all transform hover:scale-105 relative">
               <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                <span className="bg-gradient-to-r from-cyan-400 to-purple-400 text-white text-xs font-bold px-4 py-1 rounded-full">
+                <span className="bg-linear-to-r from-cyan-400 to-purple-400 text-white text-xs font-bold px-4 py-1 rounded-full">
                   NAJPOPULARNIEJSZE
                 </span>
               </div>
@@ -290,7 +290,7 @@ export default function HomePage() {
               <ul className="space-y-4 mb-8">
                 <li className="flex items-start gap-3 text-gray-200">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -304,7 +304,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-3 text-gray-200">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -318,7 +318,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-3 text-gray-200">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -332,7 +332,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-3 text-gray-200">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -347,7 +347,7 @@ export default function HomePage() {
               </ul>
               <button
                 onClick={handleUseTemplate}
-                className="w-full py-4 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-semibold rounded-xl hover:from-cyan-700 hover:to-purple-700 transition-all shadow-lg cursor-pointer"
+                className="w-full py-4 bg-linear-to-r from-cyan-600 to-purple-600 text-white font-semibold rounded-xl hover:from-cyan-700 hover:to-purple-700 transition-all shadow-lg cursor-pointer"
               >
                 Wybierz PRO
               </button>
@@ -365,7 +365,7 @@ export default function HomePage() {
               <ul className="space-y-4 mb-8">
                 <li className="flex items-start gap-3 text-gray-300">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -379,7 +379,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-3 text-gray-300">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -393,7 +393,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-3 text-gray-300">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -407,7 +407,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-3 text-gray-300">
                   <svg
-                    className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0"
+                    className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
@@ -448,7 +448,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
             <div className="text-center">
-              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-r from-cyan-600 to-purple-600 flex items-center justify-center text-3xl font-bold text-white">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-linear-to-r from-cyan-600 to-purple-600 flex items-center justify-center text-3xl font-bold text-white">
                 1
               </div>
               <h3 className="text-2xl font-bold text-white mb-4">
@@ -462,7 +462,7 @@ export default function HomePage() {
             </div>
 
             <div className="text-center">
-              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-r from-cyan-600 to-purple-600 flex items-center justify-center text-3xl font-bold text-white">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-linear-to-r from-cyan-600 to-purple-600 flex items-center justify-center text-3xl font-bold text-white">
                 2
               </div>
               <h3 className="text-2xl font-bold text-white mb-4">
@@ -475,7 +475,7 @@ export default function HomePage() {
             </div>
 
             <div className="text-center">
-              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-r from-cyan-600 to-purple-600 flex items-center justify-center text-3xl font-bold text-white">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-linear-to-r from-cyan-600 to-purple-600 flex items-center justify-center text-3xl font-bold text-white">
                 3
               </div>
               <h3 className="text-2xl font-bold text-white mb-4">
@@ -649,7 +649,7 @@ export default function HomePage() {
                 ].map((testimonial, index) => (
                   <div
                     key={index}
-                    className="min-w-full px-4 md:px-8 flex-shrink-0"
+                    className="min-w-full px-4 md:px-8 shrink-0"
                   >
                     <div className="bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 p-8 md:p-12 text-center">
                       <div className="flex justify-center gap-1 mb-6">

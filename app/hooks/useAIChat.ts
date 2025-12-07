@@ -63,12 +63,43 @@ export function useAIChat({ getEditor, selectedElement }: UseAIChatProps) {
         let currentHtml = "";
         let contextType: "element" | "full" = "full";
 
+        // Próbuj użyć selectedElement z propsów lub pobierz z edytora
+        let targetElement = selectedElement;
+
+        if (editor && !targetElement) {
+          // Spróbuj pobrać z edytora bezpośrednio
+          const selected = editor.getSelected();
+          if (Array.isArray(selected)) {
+            targetElement = selected[0];
+          } else {
+            targetElement = selected;
+          }
+        }
+
         if (editor) {
-          if (selectedElement) {
+          if (targetElement) {
             // Wyciągnij HTML tylko wybranego elementu
             try {
               // Użyj metody GrapesJS do wyciągnięcia HTML elementu
-              const elementHtml = selectedElement.toHTML();
+              // Sprawdź czy toHTML istnieje
+              let elementHtml = "";
+              if (typeof targetElement.toHTML === "function") {
+                elementHtml = targetElement.toHTML();
+              } else if (
+                targetElement.attributes &&
+                targetElement.attributes.type === "text"
+              ) {
+                // Fallback dla tekstowych
+                elementHtml = targetElement.get("content") || "";
+              } else {
+                // Ostateczny fallback - spróbuj view.el.outerHTML
+                const view = targetElement.getView();
+                if (view && view.el) {
+                  elementHtml = view.el.outerHTML;
+                } else {
+                  throw new Error("Cannot extract HTML from element");
+                }
+              }
 
               // Pobierz style z edytora (mogą być potrzebne dla elementu)
               const allCss = editor.getCss();
@@ -149,7 +180,7 @@ export function useAIChat({ getEditor, selectedElement }: UseAIChatProps) {
               );
             }
 
-            if (selectedElement && contextType === "element") {
+            if (targetElement && contextType === "element") {
               // Jeśli modyfikujemy tylko element, zaktualizuj tylko ten element
               try {
                 // Parsuj HTML odpowiedzi i wyciągnij tylko zawartość elementu (bez style tag)
@@ -169,8 +200,8 @@ export function useAIChat({ getEditor, selectedElement }: UseAIChatProps) {
 
                 // Zaktualizuj element używając metody GrapesJS
                 // Najpierw usuń stary element i dodaj nowy
-                const parent = selectedElement.parent();
-                const index = selectedElement.index();
+                const parent = targetElement.parent();
+                const index = targetElement.index();
 
                 // Parsuj nowy element
                 const newComponent =
@@ -178,8 +209,15 @@ export function useAIChat({ getEditor, selectedElement }: UseAIChatProps) {
 
                 // Zastąp stary element nowym
                 if (parent) {
-                  parent.components().remove(selectedElement);
+                  parent.components().remove(targetElement);
                   parent.components().add(newComponent, { at: index });
+
+                  // Zaznacz nowy element
+                  if (Array.isArray(newComponent)) {
+                    currentEditor.select(newComponent[0]);
+                  } else {
+                    currentEditor.select(newComponent);
+                  }
                 } else {
                   // Jeśli nie ma parenta, zaktualizuj całą stronę
                   currentEditor.setComponents(data.html);

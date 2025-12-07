@@ -52,9 +52,9 @@ export default function ChooseTemplatePage() {
           </div>
 
           <div className="flex flex-1 flex-col gap-6 overflow-hidden min-h-0">
-            <div className="rounded-xl border border-gray-200 bg-gradient-to-br from-cyan-50 to-emerald-50 p-6 shadow-sm">
+            <div className="rounded-xl border border-gray-200 bg-linear-to-br from-cyan-50 to-emerald-50 p-6 shadow-sm">
               <div className="flex items-start gap-3">
-                <div className="flex-shrink-0">
+                <div className="shrink-0">
                   <div className="w-10 h-10 rounded-full bg-cyan-600 flex items-center justify-center">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -91,7 +91,7 @@ export default function ChooseTemplatePage() {
               </h3>
               <ul className="space-y-3">
                 <li className="flex items-start gap-3">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs font-semibold">
+                  <span className="shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs font-semibold">
                     1
                   </span>
                   <span className="text-sm text-gray-600">
@@ -99,7 +99,7 @@ export default function ChooseTemplatePage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs font-semibold">
+                  <span className="shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs font-semibold">
                     2
                   </span>
                   <span className="text-sm text-gray-600">
@@ -107,7 +107,7 @@ export default function ChooseTemplatePage() {
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="flex-shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs font-semibold">
+                  <span className="shrink-0 w-6 h-6 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center text-xs font-semibold">
                     3
                   </span>
                   <span className="text-sm text-gray-600">

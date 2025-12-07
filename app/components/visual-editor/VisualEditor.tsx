@@ -62,34 +62,58 @@ export function VisualEditor({ html }: VisualEditorProps) {
     };
 
     const handleComponentDeselected = () => {
-      console.log("Component deselected event");
-      setSelectedElement(null);
+      // Ignoruj deselekcję, jeśli nastąpiła z powodu utraty fokusu (np. kliknięcie w input chatu)
+      // W GrapesJS deselekcja następuje zazwyczaj przed nową selekcją lub przy kliknięciu w tło
+      // Aby uniknąć migania "Cała strona", możemy opóźnić null'owanie
+      // Ale lepiej po prostu nie czyścić selekcji automatycznie przy deselekcji,
+      // chyba że jest to wyraźne kliknięcie w tło
     };
 
     // Sprawdź aktualnie wybrany komponent przy inicjalizacji
     const checkSelected = () => {
       const selected = editor.getSelected();
       console.log("Checking selected component:", selected);
-      if (selected) {
-        setSelectedElement(selected);
-      } else {
-        setSelectedElement(null);
+
+      // Obsługa przypadku, gdy getSelected zwraca tablicę (multiselect)
+      const selectedComponent = Array.isArray(selected)
+        ? selected[0]
+        : selected;
+
+      if (selectedComponent) {
+        setSelectedElement(selectedComponent);
       }
+      // Nie czyścimy jeśli nic nie jest wybrane, aby zachować ostatni wybór
+      // chyba że chcemy wymusić reset
     };
 
     // Sprawdź od razu
     checkSelected();
 
-    // Nasłuchuj na wybór elementu w GrapesJS - różne możliwe eventy
+    // Nasłuchuj na wybór elementu w GrapesJS
     editor.on("component:selected", handleComponentSelected);
-    editor.on("component:deselected", handleComponentDeselected);
 
-    // Alternatywne eventy
-    editor.on("component:update:selected", handleComponentSelected);
+    // Nie nasłuchujemy na component:deselected aby uniknąć problemu z utratą fokusu
+    // editor.on("component:deselected", handleComponentDeselected);
 
-    const handleCanvasClick = () => {
-      // Sprawdź wybór po kliknięciu w canvas
-      setTimeout(checkSelected, 100);
+    const handleCanvasClick = (event: any) => {
+      // Sprawdź czy kliknięto w komponent czy w puste miejsce
+      // Jeśli kliknięto w puste miejsce (wrapper), można odznaczyć
+      // Ale musimy być ostrożni, wrapper to też komponent
+
+      // Zamiast polegać na deselekcji, polegamy na tym co zwróci getSelected
+      setTimeout(() => {
+        const selected = editor.getSelected();
+        const selectedComponent = Array.isArray(selected)
+          ? selected[0]
+          : selected;
+
+        if (selectedComponent) {
+          setSelectedElement(selectedComponent);
+        } else {
+          // Jeśli nic nie jest wybrane po kliknięciu w canvas, to znaczy że odznaczono
+          setSelectedElement(null);
+        }
+      }, 50);
     };
     editor.on("canvas:click", handleCanvasClick);
 
@@ -100,8 +124,7 @@ export function VisualEditor({ html }: VisualEditorProps) {
     return () => {
       try {
         editor.off("component:selected", handleComponentSelected);
-        editor.off("component:deselected", handleComponentDeselected);
-        editor.off("component:update:selected", handleComponentSelected);
+        // editor.off("component:deselected", handleComponentDeselected);
         editor.off("canvas:click", handleCanvasClick);
       } catch (error) {
         console.warn("Error removing event listeners:", error);

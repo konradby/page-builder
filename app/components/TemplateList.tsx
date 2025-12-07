@@ -37,7 +37,7 @@ export function TemplateList({ onSelect }: TemplateListProps) {
                 key={id}
                 className="group cursor-pointer relative flex flex-col items-start text-left rounded-2xl border border-gray-200 hover:border-cyan-600 hover:shadow-xl transition-all duration-300 p-6 bg-white h-full"
               >
-                <div className="mb-6 w-full aspect-[4/3] bg-gray-100 rounded-xl overflow-hidden relative shadow-sm">
+                <div className="mb-6 w-full aspect-4/3 bg-gray-100 rounded-xl overflow-hidden relative shadow-sm">
                   <img
                     src={PRESET_IMAGES[id]}
                     alt={preset.label}
@@ -61,7 +61,7 @@ export function TemplateList({ onSelect }: TemplateListProps) {
                 <h3 className="text-xl font-bold text-gray-900 mb-2">
                   {preset.label}
                 </h3>
-                <p className="text-base text-gray-500 line-clamp-2 mb-6 flex-grow">
+                <p className="text-base text-gray-500 line-clamp-2 mb-6 grow">
                   Idealny dla nowoczesnych marek szukających minimalistycznego
                   designu.
                 </p>

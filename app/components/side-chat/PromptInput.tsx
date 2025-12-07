@@ -17,7 +17,7 @@ interface PromptInputProps {
 }
 
 export function PromptInput({ onSend }: PromptInputProps) {
-  const { selectedElement, isProcessing } = useBuilderContext();
+  const { selectedElement, isProcessing, getEditor } = useBuilderContext();
   const [inputValue, setInputValue] = useState("");
   const [placeholder, setPlaceholder] = useState("");
   const [suggestionIndex, setSuggestionIndex] = useState(0);
@@ -76,20 +76,30 @@ export function PromptInput({ onSend }: PromptInputProps) {
 
   // Pobierz nazwę elementu dla badge
   const getElementLabel = () => {
-    if (!selectedElement) {
-      return "Cała strona";
-    }
-
     try {
-      const tagName =
-        selectedElement.get?.("tagName") ||
-        selectedElement.tagName ||
-        "element";
-      const type = selectedElement.get?.("type") || selectedElement.type || "";
-      const componentName =
-        selectedElement.getName?.() || selectedElement.name || "";
-      const label =
-        selectedElement.get?.("label") || selectedElement.label || "";
+      // Najpierw spróbuj pobrać aktualnie zaznaczony element bezpośrednio z edytora
+      let element = selectedElement;
+      const editor = getEditor();
+
+      if (editor) {
+        const selected = editor.getSelected();
+        const selectedComponent = Array.isArray(selected)
+          ? selected[0]
+          : selected;
+
+        if (selectedComponent) {
+          element = selectedComponent;
+        }
+      }
+
+      if (!element) {
+        return "Cała strona";
+      }
+
+      const tagName = element.get?.("tagName") || element.tagName || "element";
+      const type = element.get?.("type") || element.type || "";
+      const componentName = element.getName?.() || element.name || "";
+      const label = element.get?.("label") || element.label || "";
 
       if (label) {
         return label;
