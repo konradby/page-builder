@@ -129,7 +129,7 @@ export function PromptInput({ onSend }: PromptInputProps) {
         />
         <button
           type="submit"
-          className="h-12 rounded-xl bg-cyan-600 px-4 text-sm font-medium text-white transition-all hover:bg-cyan-700 active:scale-[0.98] shadow-sm"
+          className="h-12 rounded-xl bg-cyan-600 px-4 text-sm font-medium text-white transition-all hover:bg-cyan-700 active:scale-[0.98] shadow-sm cursor-pointer"
         >
           Wyślij
         </button>
