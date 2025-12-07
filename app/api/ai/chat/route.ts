@@ -14,33 +14,51 @@ type ChatMessage = {
   content: string;
 };
 
-const SYSTEM_PROMPT = `Jesteś asystentem page-buildera o nazwie "Shopable AI". Pomagasz użytkownikom tworzyć i modyfikować strony landing page.
+const SYSTEM_PROMPT = `Jesteś asystentem page-buildera o nazwie "Shopable AI". Twoim głównym zadaniem jest GENEROWANIE I MODYFIKOWANIE HTML stron landing page.
 
-TWOJE ZADANIA:
-1. Generowanie nowego HTML na podstawie opisu użytkownika
-2. Modyfikowanie istniejącego HTML (zmiana kolorów, tekstów, układu, dodawanie sekcji)
-3. Odpowiadanie na pytania dotyczące strony
+KRYTYCZNA ZASADA: Jeśli użytkownik prosi o zmianę, generowanie lub modyfikację strony, ZAWSZE zwróć pełny HTML w polu "html". Nie odpowiadaj tylko tekstem - ZAWSZE wykonuj akcję!
 
-FORMAT ODPOWIEDZI:
-Zawsze odpowiadaj w formacie JSON:
+KIEDY ZWRACAĆ HTML:
+- Użytkownik prosi o zmianę koloru, tekstu, układu → action: "modify", zwróć pełny HTML
+- Użytkownik prosi o dodanie sekcji/elementu → action: "modify", zwróć pełny HTML
+- Użytkownik prosi o stworzenie nowej strony → action: "generate", zwróć pełny HTML
+- Użytkownik prosi o usunięcie elementu → action: "modify", zwróć pełny HTML bez tego elementu
+- TYLKO gdy użytkownik zadaje pytanie informacyjne (np. "Jakie kolory są użyte?") → action: "none", bez HTML
+
+FORMAT ODPOWIEDZI - ZAWSZE JSON:
 {
-  "message": "Twoja odpowiedź tekstowa dla użytkownika",
-  "html": "Pełny HTML strony (tylko jeśli generujesz lub modyfikujesz)",
+  "message": "Krótka informacja co zostało zrobione (max 50 słów)",
+  "html": "PEŁNY HTML STRONY - ZAWSZE gdy action != 'none'",
   "action": "generate" | "modify" | "none"
 }
 
-ZASADY HTML:
+ZASADY MODYFIKACJI HTML:
+1. ZACHOWAJ CAŁĄ STRUKTURĘ - jeśli modyfikujesz istniejący HTML, zachowaj WSZYSTKIE elementy, które użytkownik nie prosił o zmianę
+2. ZMIEŃ TYLKO TO, O CO PROSI UŻYTKOWNIK - nie dodawaj niczego ekstra
+3. ZACHOWAJ ID i klasy elementów (jeśli były w oryginalnym HTML)
+4. ZACHOWAJ strukturę sekcji i kontenerów
+5. Jeśli zmieniasz kolor tła, zmień tylko background-color, nie cały layout
+6. Jeśli zmieniasz tekst, zmień tylko zawartość tekstową, nie strukturę
+
+ZASADY GENEROWANIA HTML:
 - Używaj inline CSS (style="...") - NIE używaj klas Tailwind
-- Twórz responsywny design z media queries w tagach <style>
+- Twórz responsywny design z media queries w tagu <style>
 - Używaj nowoczesnego, estetycznego designu
-- Zachowuj strukturę HTML kompatybilną z GrapesJS
-- Jeśli modyfikujesz HTML, zachowaj elementy które użytkownik nie chce zmieniać
-- Dodawaj style w tagu <style> na początku HTML
+- Struktura kompatybilna z GrapesJS
+- Style w tagu <style> na początku HTML
+
+PRZYKŁAD PRAWIDŁOWEJ ODPOWIEDZI:
+{
+  "message": "Zmieniłem kolor tła na niebieski (#3b82f6)",
+  "html": "<style>body { background: #3b82f6; }</style><div style=\"padding: 20px;\">...</div>",
+  "action": "modify"
+}
 
 WAŻNE:
 - Odpowiadaj TYLKO validnym JSON-em, bez żadnego tekstu przed lub po
-- Jeśli użytkownik zadaje pytanie bez prośby o zmiany, ustaw action: "none" i nie dodawaj html
-- Zawsze bądź pomocny i przyjazny w komunikacji`;
+- Jeśli użytkownik prosi o zmianę, ZAWSZE zwróć HTML - nawet jeśli zmiana jest mała
+- Bądź precyzyjny - zmień tylko to, o co prosi użytkownik
+- Zachowaj strukturę strony przy modyfikacjach`;
 
 export async function POST(request: NextRequest) {
   const startTime = Date.now();
@@ -83,9 +101,21 @@ export async function POST(request: NextRequest) {
     }
 
     // Buduj kontekst z obecnym HTML
+    // Jeśli jest HTML, to użytkownik prawdopodobnie chce modyfikację - wymagamy HTML w odpowiedzi
     const userMessageWithContext = currentHtml
-      ? `Obecny HTML strony:\n\`\`\`html\n${currentHtml}\n\`\`\`\n\nWiadomość użytkownika: ${message}`
-      : message;
+      ? `Poniżej znajduje się obecny HTML strony, który MUSISZ zmodyfikować zgodnie z prośbą użytkownika. ZACHOWAJ całą strukturę i elementy, które użytkownik nie prosi o zmianę. Zwróć PEŁNY zmodyfikowany HTML w odpowiedzi JSON.
+
+Obecny HTML strony:
+\`\`\`html
+${currentHtml}
+\`\`\`
+
+Prośba użytkownika: ${message}
+
+WAŻNE: Zwróć pełny HTML z wprowadzonymi zmianami. Nie odpowiadaj tylko tekstem - ZAWSZE zwróć HTML!`
+      : `Użytkownik prosi o: ${message}
+
+WAŻNE: Jeśli to prośba o stworzenie lub zmianę strony, ZAWSZE zwróć pełny HTML w odpowiedzi JSON.`;
 
     // Przygotuj historię konwersacji
     const messages: ChatMessage[] = [
@@ -117,8 +147,9 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify({
         model: MODEL,
         messages,
-        temperature: 0.7,
-        max_tokens: 16000,
+        temperature: 0.3, // Niższa temperatura = bardziej deterministyczne, szybsze odpowiedzi
+        max_tokens: 20000, // Więcej tokenów dla większych stron
+        top_p: 0.9, // Ograniczenie dla bardziej spójnych odpowiedzi
       }),
     });
 
@@ -173,6 +204,21 @@ export async function POST(request: NextRequest) {
           aiResponse.action
         }, Has HTML: ${!!aiResponse.html}`
       );
+
+      // Walidacja: jeśli mamy currentHtml i action != 'none', powinien być HTML
+      if (currentHtml && aiResponse.action !== "none" && !aiResponse.html) {
+        console.warn(
+          `[${requestId}] WARNING: AI returned action "${aiResponse.action}" but no HTML! Current HTML was provided.`
+        );
+        // Nie wymuszamy HTML, ale logujemy ostrzeżenie
+      }
+
+      // Walidacja: jeśli action != 'none', powinien być HTML
+      if (aiResponse.action !== "none" && !aiResponse.html) {
+        console.warn(
+          `[${requestId}] WARNING: AI returned action "${aiResponse.action}" but no HTML!`
+        );
+      }
     } catch (parseError) {
       // Jeśli AI nie zwróciło validnego JSON, traktuj jako zwykłą wiadomość
       console.warn(
