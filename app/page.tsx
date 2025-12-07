@@ -5,13 +5,34 @@ import { useRouter } from "next/navigation";
 
 export default function HomePage() {
   const router = useRouter();
-  const [inputValue, setInputValue] = useState("");
+  const [promptValue, setPromptValue] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const MIN_CHARS = 250;
+
+  const handleCreateFromScratch = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Ignoruj wpisany input i przejdź do wyboru szablonu
+    const trimmedPrompt = promptValue.trim();
+
+    if (trimmedPrompt.length < MIN_CHARS) {
+      setError(
+        `Opis musi zawierać minimum ${MIN_CHARS} znaków. Wpisałeś ${trimmedPrompt.length} znaków.`
+      );
+      return;
+    }
+
+    setError("");
+    // Przekieruj do edytora z uniwersalnym szablonem i promptem
+    const encodedPrompt = encodeURIComponent(trimmedPrompt);
+    router.push(`/ai-editor?variant=universal&prompt=${encodedPrompt}`);
+  };
+
+  const handleModifyTemplate = () => {
     router.push("/choose-template");
   };
+
+  const charCount = promptValue.trim().length;
+  const isValid = charCount >= MIN_CHARS;
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-cyan-200 via-emerald-200 to-white">
@@ -31,25 +52,66 @@ export default function HomePage() {
           </p>
         </div>
 
-        {/* Input Section - Wielka wyspa */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-200 p-8 md:p-12">
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="relative">
-              <input
-                type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Opisz swoją stronę internetową..."
-                className="w-full px-6 py-5 text-lg text-gray-900 placeholder:text-gray-400 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 transition-all"
-              />
-            </div>
+        {/* Opcje */}
+        <div className="space-y-6">
+          {/* Opcja 1: Opisz swój szablon od zera */}
+          <div className="bg-white rounded-2xl shadow-xl border border-gray-200 p-8 md:p-12">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Opisz swój szablon od zera
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Wpisz szczegółowy opis swojej strony (minimum {MIN_CHARS} znaków)
+            </p>
+            <form onSubmit={handleCreateFromScratch} className="space-y-4">
+              <div className="relative">
+                <textarea
+                  value={promptValue}
+                  onChange={(e) => {
+                    setPromptValue(e.target.value);
+                    setError("");
+                  }}
+                  placeholder="Opisz szczegółowo swoją stronę internetową: jaki to sklep, jakie produkty sprzedajesz, jaki styl preferujesz, jakie sekcje chcesz mieć..."
+                  rows={6}
+                  className="w-full px-6 py-4 text-base text-gray-900 placeholder:text-gray-400 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-200 transition-all resize-none"
+                />
+                <div className="mt-2 flex items-center justify-between text-sm">
+                  <span
+                    className={
+                      isValid ? "text-gray-500" : "text-red-500 font-medium"
+                    }
+                  >
+                    {charCount} / {MIN_CHARS} znaków
+                  </span>
+                  {error && (
+                    <span className="text-red-500 text-xs">{error}</span>
+                  )}
+                </div>
+              </div>
+              <button
+                type="submit"
+                disabled={!isValid}
+                className="w-full py-5 bg-gradient-to-r from-cyan-600 to-purple-600 text-white text-lg font-semibold rounded-xl hover:from-cyan-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer disabled:bg-gray-400 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-lg"
+              >
+                Stwórz od zera
+              </button>
+            </form>
+          </div>
+
+          {/* Opcja 2: Zmodyfikuj gotowy szablon */}
+          <div className="bg-white rounded-2xl shadow-xl border border-gray-200 p-8 md:p-12">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+              Zmodyfikuj gotowy szablon
+            </h2>
+            <p className="text-gray-600 mb-6">
+              Wybierz jeden z gotowych szablonów i dostosuj go do swoich potrzeb
+            </p>
             <button
-              type="submit"
-              className="w-full py-5 bg-gradient-to-r from-cyan-600 to-purple-600 text-white text-lg font-semibold rounded-xl hover:from-cyan-700 hover:to-purple-700 transition-all shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+              onClick={handleModifyTemplate}
+              className="w-full py-5 bg-white border-2 border-cyan-600 text-cyan-600 text-lg font-semibold rounded-xl hover:bg-cyan-50 transition-all shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
             >
-              Rozpocznij
+              Wybierz szablon
             </button>
-          </form>
+          </div>
         </div>
 
         {/* Features */}
