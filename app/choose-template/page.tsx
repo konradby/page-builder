@@ -1,9 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { TemplateList } from "../components/TemplateList";
-import { PoweredBy } from "../components/side-chat/PoweredBy";
-import type { LandingPresetId } from "../landing-presets";
+import { TemplateList } from "@/app/components/TemplateList";
+import { PoweredBy } from "@/app/components/side-chat/PoweredBy";
+import type { LandingPresetId } from "@/app/landing-presets";
 
 export default function ChooseTemplatePage() {
   const router = useRouter();
