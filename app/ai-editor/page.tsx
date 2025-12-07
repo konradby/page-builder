@@ -26,32 +26,15 @@ function AIEditorContent() {
     }
   }, [variantFromUrl]);
 
-  const handleSuggestionApply = useCallback((variant: LandingPresetId) => {
-    setActiveVariant(variant);
-  }, []);
-
   // Konwertuj wariant na HTML
   const currentHtml = useMemo(() => {
     return landingPresets[activeVariant]?.html || "";
   }, [activeVariant]);
 
-  const suggestions = useMemo(
-    () =>
-      LANDING_PRESET_ORDER.map((variant) => ({
-        id: variant,
-        label: landingPresets[variant].label,
-        active: activeVariant === variant,
-      })),
-    [activeVariant]
-  );
-
   return (
     <div className="flex h-dvh w-dvw flex-col bg-slate-950 text-slate-50">
       <main className="flex flex-1 flex-col lg:flex-row">
-        <SideChat
-          suggestions={suggestions}
-          onSuggestionSelect={handleSuggestionApply}
-        />
+        <SideChat />
 
         <VisualEditor html={currentHtml} />
       </main>
