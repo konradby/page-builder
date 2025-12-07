@@ -114,8 +114,8 @@ export function PromptInput({ onSend }: PromptInputProps) {
     <div className="space-y-2">
       {/* Badge kontekstu */}
       <div className="flex items-center gap-2">
-        <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-800">
-          <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-blue-600"></span>
+        <span className="inline-flex items-center rounded-full bg-cyan-100 px-3 py-1 text-xs font-medium text-cyan-800">
+          <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-cyan-600"></span>
           {getElementLabel()}
         </span>
       </div>
@@ -129,7 +129,7 @@ export function PromptInput({ onSend }: PromptInputProps) {
         />
         <button
           type="submit"
-          className="h-12 rounded-xl bg-gray-900 px-4 text-sm font-medium text-white transition-all hover:bg-gray-800 active:scale-[0.98] shadow-sm"
+          className="h-12 rounded-xl bg-cyan-600 px-4 text-sm font-medium text-white transition-all hover:bg-cyan-700 active:scale-[0.98] shadow-sm"
         >
           Wyślij
         </button>
