@@ -27,9 +27,14 @@ import { EditorLoader } from "./EditorLoader";
 interface VisualEditorProps {
   activeVariant: LandingPresetId;
   isLoading?: boolean;
+  onEditorReady?: (editor: GrapesEditor) => void;
 }
 
-export function VisualEditor({ activeVariant, isLoading }: VisualEditorProps) {
+export function VisualEditor({
+  activeVariant,
+  isLoading,
+  onEditorReady,
+}: VisualEditorProps) {
   const editorRef = useRef<GrapesEditor | null>(null);
 
   const loadPresetToEditor = useCallback(
@@ -46,8 +51,9 @@ export function VisualEditor({ activeVariant, isLoading }: VisualEditorProps) {
     (editor: GrapesEditor) => {
       editorRef.current = editor;
       loadPresetToEditor(activeVariant, editor);
+      onEditorReady?.(editor);
     },
-    [loadPresetToEditor, activeVariant]
+    [loadPresetToEditor, activeVariant, onEditorReady]
   );
 
   // Aktualizuj edytor gdy zmienia się wariant
